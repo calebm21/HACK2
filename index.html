@@ -3,64 +3,71 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#f7f5fc">
-  <title>Bookie — Your reading, wrapped.</title>
+  <meta name="theme-color" content="#f4efe4">
+  <title>Bookmarked — Your reading, wrapped.</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <style>
     :root {
-      --ink: #29233d;
-      --muted: #827d91;
-      --purple: #7654db;
-      --purple-dark: #5434b4;
-      --lavender: #eee9ff;
-      --line: #eeebf3;
-      --paper: #fff;
-      --bg: #f8f7fb;
-      --mint: #d7f4e9;
-      --peach: #ffe8d9;
+      --ink: #352922;
+      --muted: #7e7167;
+      --purple: #864653;
+      --purple-dark: #68323e;
+      --lavender: #eee7dc;
+      --line: #e6dbcd;
+      --paper: #fffaf1;
+      --bg: #f4efe4;
+      --mint: #dfe5d6;
+      --peach: #f0e0d1;
+      --sage: #788369;
+      --gold: #b28a4c;
+      --wood: #a27a55;
       --radius: 22px;
-      --shadow: 0 12px 35px rgba(49, 35, 91, .07);
+      --shadow: 0 10px 28px rgba(54, 45, 31, .07);
     }
     * { box-sizing: border-box; }
     body { margin: 0; color: var(--ink); background: var(--bg); font-family: "DM Sans", sans-serif; -webkit-font-smoothing: antialiased; }
+    body:before { content:""; position:fixed; inset:0; z-index:-1; pointer-events:none; opacity:.24; background-image:radial-gradient(#9b79551c .65px,transparent .65px); background-size:8px 8px; }
     button, input, select { font: inherit; }
     button { cursor: pointer; }
     .app { display: flex; min-height: 100vh; }
-    .sidebar { width: 244px; flex: 0 0 244px; padding: 28px 18px 22px; background: #fff; border-right: 1px solid var(--line); display: flex; flex-direction: column; position: fixed; inset: 0 auto 0 0; z-index: 20; }
-    .brand { display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--ink); font: 800 24px Manrope, sans-serif; letter-spacing: -1.2px; }
-    .brand-mark { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; color: white; font-size: 19px; background: linear-gradient(145deg,#9476f1,#6845cf); box-shadow: 0 7px 14px #7757db42; }
+    .sidebar { width:244px; flex:0 0 244px; padding:25px 17px 18px; background:var(--paper); border-right:1px solid var(--line); display:flex; flex-direction:column; position:fixed; inset:0 auto 0 0; z-index:20; }
+    .brand { display: flex; align-items: center; gap: 10px; padding: 0 12px; color: var(--ink); font: 800 22px "DM Sans",sans-serif; letter-spacing: -1.2px; }
+    .brand-mark { width: 36px; height: 36px; border-radius: 12px; display: grid; place-items: center; color: white; font-size: 19px; background: linear-gradient(145deg,#89966d,#596847); box-shadow: 0 7px 14px #59664242; }
     .tagline { color: #a09aaa; font-size: 11px; margin: 4px 12px 39px; letter-spacing: .3px; }
-    .nav-label { color: #aaa5b3; font-size: 10px; font-weight: 800; letter-spacing: 1.4px; padding: 0 13px; margin-bottom: 10px; }
+    .nav-label { color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: 1.4px; padding: 0 13px; margin:32px 0 10px; }
     .nav { display: grid; gap: 5px; }
-    .nav button { border: 0; background: transparent; display: flex; align-items: center; gap: 13px; text-align: left; padding: 12px 13px; border-radius: 13px; color: #777286; font-weight: 600; transition: .2s ease; }
-    .nav button:hover { color: var(--purple); background: #f8f6ff; transform: translateX(2px); }
-    .nav button.active { color: var(--purple-dark); background: #f0ecff; }
+    .nav button { border: 0; background: transparent; display: flex; align-items: center; gap: 13px; text-align: left; padding: 12px 13px; border-radius: 13px; color: var(--muted); font-weight: 600; transition: .2s ease; }
+    .nav button:hover { color: var(--purple); background: #f2f1e8; transform: translateX(2px); }
+    .nav button.active { color: var(--purple-dark); background: var(--lavender); }
     .nav-icon { width: 20px; font-size: 17px; text-align: center; }
     .sidebar-bottom { margin-top: auto; }
-    .goal-mini { background: linear-gradient(145deg,#f3efff,#f7f4ff); padding: 16px; border-radius: 17px; margin: 0 3px 20px; }
+    .goal-mini { background: linear-gradient(145deg,#eeeee3,#f4eee2); padding: 16px; border-radius: 17px; margin: 0 3px 20px; }
     .goal-mini-title { font-size: 12px; font-weight: 700; }
     .goal-mini small { color: var(--muted); font-size: 11px; }
-    .mini-track, .track { height: 7px; background: #e8e4ef; border-radius: 99px; overflow: hidden; }
+    .mini-track, .track { height: 7px; background: #e8e3d8; border-radius: 99px; overflow: hidden; }
     .mini-track { margin-top: 12px; }
-    .mini-track span, .track span { display: block; height: 100%; background: linear-gradient(90deg,#9b7cf1,#6c4bd0); border-radius: inherit; transition: width .6s ease; }
+    .mini-track span, .track span { display: block; height: 100%; background: linear-gradient(90deg,#9ba77d,#66784f); border-radius: inherit; transition: width .6s ease; }
     .profile-chip { border-top: 1px solid var(--line); padding: 17px 9px 0; display: flex; align-items: center; gap: 10px; cursor: pointer; }
-    .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #ffeadb; font-size: 18px; }
+    .avatar { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #efe2c7; font-size: 18px; }
     .profile-chip strong { display: block; font-size: 12px; }
     .profile-chip small { color: var(--muted); font-size: 10px; }
-    .main { width: calc(100% - 244px); margin-left: 244px; min-width: 0; }
-    .topbar { height: 76px; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #eeebf355; background: rgba(248,247,251,.9); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); }
+    .main { width: calc(100% - 244px); margin-left:244px; min-width: 0; padding-bottom: 35px; }
+    .topbar { height: 76px; padding: 0 48px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--line); background: color-mix(in srgb,var(--bg) 90%,transparent); position: sticky; top: 0; z-index: 10; backdrop-filter: blur(14px); }
+    .topbar-identity { display:flex; align-items:center; gap:22px; }
+    .topbar-brand { display:none; align-items:center; gap:9px; color:var(--ink); font:800 16px "DM Sans",sans-serif; letter-spacing:-.4px; white-space:nowrap; }
+    .topbar-brand .brand-mark { width:31px;height:31px;border-radius:10px;font-size:16px; }
     .breadcrumb { color: var(--muted); font-size: 13px; }
     .breadcrumb strong { color: var(--ink); font-weight: 700; }
     .top-actions { display: flex; align-items: center; gap: 12px; }
     .icon-button { width: 38px; height: 38px; border: 1px solid var(--line); border-radius: 12px; background: white; color: var(--ink); display: grid; place-items: center; position: relative; }
-    .icon-button:hover { border-color: #d4cafa; color: var(--purple); }
-    .top-dot { width: 6px; height: 6px; border-radius: 50%; background: #ff8c77; position: absolute; right: 8px; top: 8px; }
+    .icon-button:hover { border-color: #c5cbb6; color: var(--purple); }
+    .top-dot { width: 6px; height: 6px; border-radius: 50%; background: #c78362; position: absolute; right: 8px; top: 8px; }
     .page { max-width: 1320px; margin: auto; padding: 35px 48px 70px; animation: enter .32s ease both; }
     @keyframes enter { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
     h1,h2,h3,p { margin-top: 0; }
-    h1,h2,h3 { font-family: Manrope, sans-serif; letter-spacing: -.7px; }
+    h1,h2,h3 { font-family:"DM Serif Display",Georgia,serif; font-weight:400; letter-spacing:0; }
     h1 { font-size: clamp(29px,3vw,39px); margin-bottom: 8px; line-height: 1.16; }
     h2 { font-size: 21px; margin-bottom: 5px; }
     h3 { font-size: 15px; margin-bottom: 6px; }
@@ -70,66 +77,69 @@
     .section-heading .subhead { font-size: 12px; }
     .text-link { border: 0; background: none; color: var(--purple); font-weight: 700; font-size: 12px; padding: 6px; }
     .text-link:hover { color: var(--purple-dark); }
-    .btn { border: 0; border-radius: 12px; background: var(--purple); color: white; padding: 12px 17px; font-weight: 700; font-size: 12px; box-shadow: 0 5px 13px #7654db2b; transition: .2s ease; }
-    .btn:hover { background: var(--purple-dark); transform: translateY(-2px); box-shadow: 0 8px 18px #7654db40; }
-    .btn.secondary { background: #f0ecff; box-shadow: none; color: var(--purple-dark); }
-    .btn.secondary:hover { background: #e5ddff; }
+    .btn { border: 0; border-radius: 12px; background: var(--purple); color: white; padding: 12px 17px; font-weight: 700; font-size: 12px; box-shadow: 0 5px 13px #5966422b; transition: .2s ease; }
+    .btn:hover { background: var(--purple-dark); transform: translateY(-2px); box-shadow: 0 8px 18px #59664240; }
+    .btn.secondary { background: #e8eadf; box-shadow: none; color: var(--purple-dark); }
+    .btn.secondary:hover { background: #dce1d0; }
     .btn.ghost { background: white; color: var(--ink); border: 1px solid var(--line); box-shadow: none; }
-    .btn.ghost:hover { border-color: #cfc2f7; color: var(--purple); }
+    .btn.ghost:hover { border-color: #bcc5a9; color: var(--purple); }
     .btn.small { padding: 9px 12px; font-size: 11px; border-radius: 10px; }
-    .hero { border-radius: 26px; padding: 36px 39px; min-height: 275px; color: white; position: relative; overflow: hidden; display: flex; align-items: center; background: linear-gradient(112deg,#5839bc 0%,#7957db 55%,#a28af0 100%); box-shadow: 0 15px 32px #7654db2a; }
+    .hero { border-radius: 19px; padding: 38px 42px; min-height: 290px; color: var(--ink); position: relative; overflow: hidden; display: flex; align-items: center; background: linear-gradient(112deg,#ece9dc 0%,#f0e8da 58%,#e9dfce 100%); box-shadow: none; }
     .hero:before,.hero:after { content: ""; position: absolute; border-radius: 50%; border: 1px solid #ffffff20; pointer-events: none; }
     .hero:before { width: 310px; height: 310px; right: 70px; top: -135px; box-shadow: 0 0 0 30px #ffffff08,0 0 0 60px #ffffff06; }
     .hero:after { width: 220px; height: 220px; right: 155px; bottom: -156px; background: #ffffff0b; }
     .hero-copy { max-width: 520px; position: relative; z-index: 1; }
-    .hero .eyebrow { color: #ddd2ff; }
+    .hero .eyebrow { color: #89563d; }
     .hero h1 { font-size: clamp(31px,3.8vw,46px); max-width: 470px; margin-bottom: 12px; }
-    .hero p { color: #e7e0ff; font-size: 14px; line-height: 1.65; max-width: 420px; margin-bottom: 22px; }
-    .hero .btn { background: white; color: #5e3fc0; box-shadow: none; }
-    .hero .btn.ghost { color: white; background: #ffffff17; border-color: #ffffff5a; margin-left: 7px; }
+    .hero p { color: #686459; font-size: 14px; line-height: 1.65; max-width: 420px; margin-bottom: 22px; }
+    .hero .btn { background: var(--purple); color: white; box-shadow: none; }
+    .hero .btn.ghost { color: var(--ink); background: #ffffff70; border-color: #d4ccba; margin-left: 7px; }
     .hero-art { position: absolute; z-index: 1; right: 62px; bottom: 0; width: 270px; height: 250px; display: flex; align-items: end; justify-content: center; }
-    .hero-book { width: 136px; height: 184px; border-radius: 10px 15px 15px 10px; transform: rotate(7deg); position: absolute; bottom: 29px; right: 34px; background: linear-gradient(145deg,#ffe4b9,#f7aa8a); box-shadow: -10px 12px 26px #32216e55, inset 7px 0 0 #ffffff66; display: flex; flex-direction: column; align-items: center; justify-content: center; color: #774a5b; }
-    .hero-book.back { width: 124px; height: 165px; right: 132px; bottom: 15px; transform: rotate(-12deg); background: linear-gradient(145deg,#c8f2e4,#7ecbb1); color: #285d56; }
-    .hero-book span:first-child { font-size: 39px; }
-    .hero-book strong { font: 800 13px Manrope,sans-serif; margin-top: 8px; letter-spacing: 1px; }
-    .hero-book small { font-size: 9px; margin-top: 5px; opacity: .8; }
-    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 13px; }
-    .stat-card { background: white; border: 1px solid var(--line); border-radius: 17px; padding: 18px; display: flex; align-items: center; gap: 13px; transition: .2s ease; }
-    .stat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow); }
-    .stat-icon { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 14px; display: grid; place-items: center; font-size: 18px; background: #f0ecff; }
-    .stat-card:nth-child(2) .stat-icon { background: #e6f8ef; }
-    .stat-card:nth-child(3) .stat-icon { background: #fff0e7; }
-    .stat-card:nth-child(4) .stat-icon { background: #fff4d9; }
+    .hero-book { width: 152px; height: 210px; border-radius: 5px 10px 10px 5px; transform: rotate(5deg); position: absolute; bottom: 23px; right: 54px; background: var(--cover,#8a795c); box-shadow: -8px 10px 22px #29261e38, inset 7px 0 0 #ffffff42; display: flex; flex-direction: column; align-items: center; justify-content: center; color: var(--cover-ink,#fff8e9); padding:16px; text-align:center; }
+    .hero-book span:first-child { font-size: 42px; }
+    .hero-book strong { font: 800 14px/1.2 Manrope,sans-serif; margin-top: 12px; }
+    .hero-book small { font-size: 9px; margin-top: 8px; opacity: .85; }
+    .reading-meta { display:flex; gap:8px; align-items:center; color:#746d5c; font-size:11px; margin:-8px 0 18px; }
+    .reading-meta span+span:before { content:"·"; margin-right:8px; }
+    .reading-actions { display:flex; flex-wrap:wrap; gap:8px; }
+    .reading-actions .btn { width:auto; }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 12px; }
+    .stat-card { background: #f1eee5; border: 0; border-radius: 13px; padding: 15px; display: flex; align-items: center; gap: 12px; transition: .2s ease; }
+    .stat-card:hover { transform: translateY(-2px); background:#eeeadf; }
+    .stat-icon { width: 42px; height: 42px; flex: 0 0 42px; border-radius: 14px; display: grid; place-items: center; font-size: 18px; background: #e8eadf; }
+    .stat-card:nth-child(2) .stat-icon { background: #e6ecdf; }
+    .stat-card:nth-child(3) .stat-icon { background: #f3e5d8; }
+    .stat-card:nth-child(4) .stat-icon { background: #f1e8ce; }
     .stat-card strong { display: block; font: 800 20px Manrope,sans-serif; letter-spacing: -.5px; }
     .stat-card small { color: var(--muted); font-size: 11px; }
-    .book-grid { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); gap: 16px; }
-    .book-card { background: white; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; transition: .22s ease; min-width: 0; }
-    .book-card:hover { transform: translateY(-5px); box-shadow: var(--shadow); }
-    .cover { height: 177px; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--cover,#ded6ff); }
-    .cover:before { content:""; position:absolute; width:145px; height:145px; border:1px solid #ffffff5c; border-radius:50%; top:-71px; right:-28px; box-shadow:0 0 0 17px #ffffff12,0 0 0 36px #ffffff0b; }
-    .cover:after { content:""; position:absolute; width:100%; height:12px; bottom:0; background:#0000000c; }
-    .cover-book { position: relative; width: 104px; height: 139px; border-radius: 5px 10px 10px 5px; background: var(--cover,#ded6ff); color: var(--cover-ink,#45366d); display: flex; align-items: center; justify-content: center; flex-direction: column; text-align: center; padding: 13px; box-shadow: -5px 8px 16px #21163835,inset 5px 0 #ffffff45; border: 1px solid #ffffff42; transform: rotate(-2deg); transition: transform .3s ease; }
-    .book-card:hover .cover-book { transform: rotate(1deg) scale(1.035); }
-    .cover-book .cover-symbol { font-size: 24px; margin-bottom: 8px; }
-    .cover-book strong { font: 800 11px/1.2 Manrope,sans-serif; }
-    .cover-book small { font-size: 8px; margin-top: 7px; opacity: .8; }
-    .cover-tag { position: absolute; top: 11px; left: 11px; background: #ffffffd9; color: #5b497d; padding: 5px 8px; border-radius: 99px; font-weight: 700; font-size: 9px; z-index: 2; }
-    .bookmark { position: absolute; top: 9px; right: 10px; z-index: 2; border: 0; width: 30px; height: 30px; border-radius: 10px; background: #ffffffd9; color: #6f6680; font-size: 14px; display: grid; place-items: center; }
+    .book-grid { display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); gap: 24px 18px; }
+    .book-card { background: transparent; border: 0; border-radius: 0; overflow: visible; transition: .22s ease; min-width: 0; }
+    .book-card:hover { transform: translateY(-3px); }
+    .cover { height: auto; aspect-ratio: .78; position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; background: var(--cover,#c6b28c); border-radius: 5px; box-shadow: 0 5px 14px #352d2018; }
+    .cover:before { content:""; position:absolute; width:76%; aspect-ratio:1; border:1px solid #ffffff48; border-radius:50%; top:-24%; right:-20%; box-shadow:0 0 0 15px #ffffff0c,0 0 0 31px #ffffff08; }
+    .cover:after { content:""; position:absolute; width:100%; height:7px; bottom:0; background:#00000012; }
+    .cover-book { position: relative; z-index:1; width:100%; height:100%; border-radius:0; background:transparent; color:var(--cover-ink,#fffaf0); display:flex; align-items:center; justify-content:center; flex-direction:column; text-align:center; padding:19px; box-shadow:inset 5px 0 #ffffff24; border:0; transform:none; transition:transform .3s ease; }
+    .book-card:hover .cover-book { transform:scale(1.025); }
+    .cover-book .cover-symbol { font-size:30px; margin-bottom:16px; }
+    .cover-book strong { font:800 14px/1.2 Manrope,sans-serif; text-shadow:0 1px 5px #00000020; }
+    .cover-book small { font-size:9px; margin-top:10px; opacity:.85; }
+    .cover-tag { position: absolute; top: 11px; left: 11px; background: #fffdf8d9; color: #5d5948; padding: 5px 8px; border-radius: 99px; font-weight: 700; font-size: 9px; z-index: 2; }
+    .bookmark { position: absolute; top: 9px; right: 10px; z-index: 2; border: 0; width: 30px; height: 30px; border-radius: 10px; background: #fffdf8d9; color: #6f6a58; font-size: 14px; display: grid; place-items: center; }
     .bookmark.saved { background: var(--purple); color: white; }
-    .book-info { padding: 13px 14px 14px; }
+    .book-info { padding: 12px 1px 2px; }
     .book-info h3 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-size: 13px; }
     .book-author { color: var(--muted); font-size: 10px; margin-top: -3px; }
     .book-meta { display: flex; justify-content: space-between; align-items: center; margin: 11px 0 10px; font-size: 10px; }
-    .genre-pill { display: inline-flex; background: #f3f0fa; color: #716585; padding: 5px 8px; border-radius: 99px; font-size: 9px; font-weight: 700; }
+    .genre-pill { display: inline-flex; background: #f0eee5; color: #716b58; padding: 5px 8px; border-radius: 99px; font-size: 9px; font-weight: 700; }
     .rating { color: #b98531; font-weight: 700; }
-    .why { color: #736b80; font-size: 10px; line-height: 1.5; margin: 0 0 12px; }
+    .why { color: #736f62; font-size: 10px; line-height: 1.5; margin: 0 0 12px; }
     .book-info .btn { width: 100%; }
     .split { display: grid; grid-template-columns: 1.2fr .8fr; gap: 16px; }
     .panel { background: white; border: 1px solid var(--line); border-radius: 19px; padding: 21px; }
-    .wrapped-panel { min-height: 210px; overflow: hidden; position: relative; background: linear-gradient(125deg,#2c2049,#51349a 65%,#7958d4); color: white; }
+    .wrapped-panel { min-height: 210px; overflow: hidden; position: relative; background: linear-gradient(125deg,#343a2d,#526044 65%,#7a8060); color: white; }
     .wrapped-panel:after { content: "✦"; position: absolute; font-size: 150px; color: #ffffff0c; right: 24px; top: 28px; }
-    .wrapped-panel .eyebrow { color: #cfbfff; }
-    .wrapped-panel p { color: #ded5fa; font-size: 12px; max-width: 300px; line-height: 1.5; }
+    .wrapped-panel .eyebrow { color: #dce2c8; }
+    .wrapped-panel p { color: #e5e6da; font-size: 12px; max-width: 300px; line-height: 1.5; }
     .wrapped-panel h2 { font-size: 24px; margin-bottom: 9px; }
     .wrapped-pill { display: inline-block; font-size: 10px; font-weight: 700; padding: 7px 10px; background: #ffffff1a; border-radius: 99px; margin: 2px 3px 14px 0; }
     .goal-panel { display: flex; flex-direction: column; justify-content: center; }
@@ -140,28 +150,28 @@
     .tabs { display: flex; gap: 7px; overflow-x: auto; padding: 4px 0 14px; scrollbar-width: none; }
     .tabs::-webkit-scrollbar { display:none; }
     .tab { flex: 0 0 auto; border: 1px solid var(--line); background: white; color: #777286; border-radius: 99px; padding: 9px 13px; font-weight: 700; font-size: 11px; transition: .2s; }
-    .tab:hover { border-color: #cbbdf5; color: var(--purple); }
-    .tab.active { background: #efeaff; border-color: #efeaff; color: var(--purple-dark); }
+    .tab:hover { border-color: #c5cbb6; color: var(--purple); }
+    .tab.active { background: #e8eadf; border-color: #e8eadf; color: var(--purple-dark); }
     .filters { display: flex; gap: 9px; flex-wrap: wrap; margin: 8px 0 19px; }
     .field, .select { min-width: 130px; border: 1px solid var(--line); background: white; padding: 10px 12px; border-radius: 11px; outline: none; color: var(--ink); font-size: 11px; }
-    .field:focus,.select:focus { border-color: #ab96eb; box-shadow: 0 0 0 3px #7654db13; }
+    .field:focus,.select:focus { border-color: #aab493; box-shadow: 0 0 0 3px #71805a20; }
     .search { flex: 1 1 220px; position: relative; }
     .search .field { width: 100%; padding-left: 35px; }
     .search:before { content:"⌕"; position:absolute; left:13px; top:6px; font-size:20px; color:#90899d; z-index:1; }
     .results-line { color: var(--muted); font-size: 11px; margin: 2px 0 13px; }
-    .wrapped-hero { position: relative; overflow: hidden; color: white; border-radius: 26px; padding: 35px; background: linear-gradient(120deg,#5d3cbd,#9a71e7); }
+    .wrapped-hero { position: relative; overflow: hidden; color: white; border-radius: 26px; padding: 35px; background: linear-gradient(120deg,#4b5740,#7d8860); }
     .wrapped-hero:after { content:"✦"; font-size:230px; line-height:1; position:absolute; right:5%; top:-24px; color:#ffffff18; animation: float 5s ease-in-out infinite; }
     @keyframes float { 50% { transform: translateY(10px) rotate(8deg); } }
-    .wrapped-hero .eyebrow { color: #e0d5ff; }
+    .wrapped-hero .eyebrow { color: #e4e8d4; }
     .wrapped-hero h1 { font-size: 43px; }
-    .wrapped-hero p { color:#eee8ff; max-width:480px; line-height:1.6; font-size:13px; }
+    .wrapped-hero p { color:#eff0e6; max-width:480px; line-height:1.6; font-size:13px; }
     .wrapped-hero .btn { margin-top:8px; }
     .wrapped-stats { display:grid; grid-template-columns:repeat(4,1fr); gap:13px; margin:18px 0; }
     .wrapped-stat { border-radius:18px; padding:19px; color:white; min-height:128px; position:relative; overflow:hidden; }
-    .wrapped-stat:nth-child(1){background:linear-gradient(145deg,#ff9d81,#ff746f)}
-    .wrapped-stat:nth-child(2){background:linear-gradient(145deg,#63c9a8,#38a982)}
-    .wrapped-stat:nth-child(3){background:linear-gradient(145deg,#7371df,#5542bd)}
-    .wrapped-stat:nth-child(4){background:linear-gradient(145deg,#f1b753,#e99735)}
+    .wrapped-stat:nth-child(1){background:linear-gradient(145deg,#bd8568,#a96d51)}
+    .wrapped-stat:nth-child(2){background:linear-gradient(145deg,#87966e,#6e8057)}
+    .wrapped-stat:nth-child(3){background:linear-gradient(145deg,#92947c,#73765f)}
+    .wrapped-stat:nth-child(4){background:linear-gradient(145deg,#c4a064,#a9874c)}
     .wrapped-stat span { font-size:21px; }
     .wrapped-stat strong { display:block; font:800 27px Manrope,sans-serif; margin:11px 0 2px; }
     .wrapped-stat small { opacity:.85; font-size:10px; }
@@ -175,8 +185,8 @@
     .top-book-row strong { display:block; font-size:11px; }
     .top-book-row small { color:var(--muted); font-size:9px; }
     .top-book-row .rank { margin-left:auto; color:#a59bb3; font:800 12px Manrope,sans-serif; }
-    .personality { display:flex; gap:14px; align-items:center; padding:17px; border-radius:15px; background:#fff6e8; }
-    .personality-icon { width:46px; height:46px; border-radius:15px; display:grid; place-items:center; font-size:23px; background:#ffe5bd; }
+    .personality { display:flex; gap:14px; align-items:center; padding:17px; border-radius:15px; background:#f2eadb; }
+    .personality-icon { width:46px; height:46px; border-radius:15px; display:grid; place-items:center; font-size:23px; background:#e9d8b8; }
     .personality strong { font-size:13px; display:block; }
     .personality small { color:var(--muted); font-size:10px; line-height:1.5; }
     .quiz-grid { display:grid; grid-template-columns:1fr 1fr; gap:15px; }
@@ -185,8 +195,8 @@
     .quiz-group p { color:var(--muted); font-size:10px; margin-bottom:12px; }
     .choices { display:flex; flex-wrap:wrap; gap:7px; }
     .choice { border:1px solid var(--line); background:white; color:#777286; padding:8px 10px; border-radius:99px; font-size:10px; font-weight:600; transition:.18s; }
-    .choice:hover { border-color:#c5b5f6; color:var(--purple); }
-    .choice.selected { color:var(--purple-dark); background:#f0ecff; border-color:#ddd2ff; }
+    .choice:hover { border-color:#c5cbb6; color:var(--purple); }
+    .choice.selected { color:var(--purple-dark); background:#e8eadf; border-color:#cbd2bb; }
     .quiz-selects { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
     .quiz-actions { display:flex; justify-content:flex-end; margin-top:17px; gap:9px; }
     .goals-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:22px; }
@@ -195,46 +205,164 @@
     .goal-edit { display:flex; align-items:center; gap:7px; margin-top:14px; }
     .goal-edit .field { width:90px; min-width:0; }
     .achievement-list { display:grid; gap:11px; margin-top:15px; }
-    .achievement { display:flex; align-items:center; gap:11px; padding:11px; border-radius:13px; background:#fbfaff; }
+    .achievement { display:flex; align-items:center; gap:11px; padding:11px; border-radius:13px; background:#faf8f2; }
     .achievement-icon { width:35px; height:35px; border-radius:11px; background:#fff0d6; display:grid; place-items:center; font-size:16px; }
     .achievement strong { display:block; font-size:11px; }
     .achievement small { display:block; color:var(--muted); font-size:9px; margin-top:3px; }
     .library-tabs { display:flex; gap:7px; margin:24px 0 17px; overflow:auto; }
-    .empty { grid-column:1/-1; text-align:center; padding:45px 20px; background:white; border:1px dashed #ded8eb; border-radius:18px; color:var(--muted); }
+    .empty { grid-column:1/-1; text-align:center; padding:45px 20px; background:white; border:1px dashed #d9d2c3; border-radius:18px; color:var(--muted); }
     .empty span { font-size:30px; display:block; margin-bottom:10px; }
     .empty strong { color:var(--ink); display:block; margin-bottom:5px; }
-    .profile-hero { background:linear-gradient(120deg,#efeaff,#f7f2ff); border-radius:22px; padding:25px; display:flex; gap:16px; align-items:center; }
+    .profile-hero { background:linear-gradient(120deg,#e7e8da,#f2ecdf); border-radius:22px; padding:25px; display:flex; gap:16px; align-items:center; }
     .profile-hero .avatar { width:58px;height:58px;font-size:26px; }
     .profile-hero h2 { margin:0 0 3px; }
     .profile-hero .subhead { font-size:12px; }
-    .toast { position:fixed; bottom:25px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:60; padding:12px 17px; border-radius:12px; background:#2e2542; color:white; font-size:12px; box-shadow:0 8px 28px #2c204933; transition:.25s; }
+    .library-intro { background:linear-gradient(120deg,#e9e7d8,#f2e7d5); border-left:5px solid #7d8961; border-radius:20px; padding:23px 25px; margin-bottom:22px; }
+    .library-intro .eyebrow { margin-bottom:7px; }
+    .library-intro h1 { margin-bottom:5px; }
+    .library-shelf { padding:18px 15px 20px; border-radius:18px 18px 2px 2px; background:linear-gradient(180deg,#eeeade 0%,#f3efe5 88%,#bb9462 88%,#987249 100%); border-bottom:6px solid #85613d; box-shadow:0 8px 0 #ddcfb5; }
+    .library-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+    .library-actions .btn { width:100%; min-width:0; padding:9px 7px; }
+    .integrations { margin-top:22px; }
+    .integration-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin-top:14px; }
+    .integration-card { display:flex; align-items:center; gap:13px; padding:15px; border:1px solid var(--line); border-radius:16px; background:var(--paper); }
+    .integration-icon { width:40px;height:40px;flex:0 0 40px;display:grid;place-items:center;border-radius:13px;background:#eee7d7;font-size:20px; }
+    .integration-copy { min-width:0; flex:1; }
+    .integration-copy strong { display:block;font-size:12px; }
+    .integration-copy small { color:var(--muted);font-size:10px; }
+    .integration-note { color:var(--muted);font-size:10px;line-height:1.55;margin-top:12px; }
+    .bookshelf-section { margin:30px 0 42px; }
+    .shelf-heading { display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:15px; }
+    .shelf-heading h2 { margin:0; }
+    .shelf-heading small { display:block;color:var(--muted);font-size:11px;margin-top:3px; }
+    .shelf-board { min-height:220px; display:flex;align-items:end;gap:12px;overflow-x:auto;padding:17px 18px 0;background:linear-gradient(180deg,#eee7da 0%,#f0e9dd 83%,#b58a60 83%,#896542 89%,#b58a60 90%,#a27a55 100%);border-radius:16px 16px 3px 3px;border-bottom:7px solid #825f3e;box-shadow:0 10px 18px #3a2a1914;scrollbar-width:thin;scrollbar-color:#b08b65 transparent; }
+    .book-spine { --spine-height:190px; width:clamp(43px,5vw,58px);height:var(--spine-height); flex:0 0 clamp(43px,5vw,58px);position:relative;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 8px 11px;border:0;border-radius:4px 5px 0 0;background:linear-gradient(90deg,#00000024,transparent 16%,#ffffff19 18%,transparent 34%),var(--spine);color:var(--spine-ink);box-shadow:3px 0 5px #38291c30,inset 1px 0 #ffffff66,inset -2px 0 #00000012;cursor:pointer;transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .2s;transform-origin:bottom center; }
+    .book-spine:after { content:"";position:absolute;inset:8px 5px;border-top:1px solid #ffffff3d;border-bottom:1px solid #ffffff3d;pointer-events:none; }
+    .book-spine:hover,.book-spine:focus-visible { transform:translateY(-9px) translateX(4px);filter:brightness(1.06);z-index:2;outline:2px solid #b28a4c;outline-offset:2px; }
+    .spine-symbol { position:absolute;top:17px;font-size:14px; }
+    .spine-title { writing-mode:vertical-rl;transform:rotate(180deg);font:600 11px/1.1 "DM Sans",sans-serif;text-align:left;max-height:calc(var(--spine-height) - 66px);overflow:hidden; }
+    .spine-author { writing-mode:vertical-rl;transform:rotate(180deg);font-size:8px;opacity:.78;max-height:calc(var(--spine-height) - 66px);overflow:hidden; }
+    .spine-move { display:none;position:absolute;z-index:4;bottom:2px;left:50%;transform:translateX(-50%);gap:2px; }
+    .shelf-editing .spine-move { display:flex; }
+    .spine-move button { border:0;border-radius:5px;width:18px;height:18px;padding:0;background:#fffaf0d9;color:#352922;font-weight:800;font-size:12px;line-height:1; }
+    .shelf-empty { color:var(--muted);font-size:12px;padding:0 0 30px; }
+    .carousel-row { display:flex;gap:20px;overflow-x:auto;padding:2px 2px 13px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#b7a58d transparent; }
+    .carousel-row .book-card { flex:0 0 178px;scroll-snap-align:start; }
+    .current-reading-card { display:grid;grid-template-columns:90px 1fr;gap:19px;align-items:center;padding:17px;border-radius:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shadow); }
+    .current-reading-card .mini-cover { width:82px;height:118px;border-radius:5px; }
+    .current-reading-copy h3 { font:400 22px "DM Serif Display",Georgia,serif;margin:3px 0; }
+    .current-reading-copy .track { margin:12px 0 7px; }
+    .progress-control { display:flex;align-items:center;gap:10px;max-width:440px; }
+    .progress-control input { flex:1;accent-color:var(--sage); }
+    .progress-control small { color:var(--muted);font-size:10px;min-width:28px; }
+    .reader-row { display:flex;gap:12px;overflow:auto;padding:2px 1px 10px; }
+    .reader-card { flex:0 0 218px;display:flex;align-items:center;gap:11px;padding:13px;border:1px solid var(--line);border-radius:15px;background:var(--paper); }
+    .reader-avatar { width:42px;height:42px;flex:0 0 42px;border-radius:50%;display:grid;place-items:center;background:#e8dfcd;font-size:21px; }
+    .reader-card strong { display:block;font-size:11px; }
+    .reader-card small { display:block;color:var(--muted);font-size:9px;margin-top:2px; }
+    .reader-card .reader-book { color:var(--purple);font-size:9px;font-weight:700;margin-top:5px; }
+    .activity-list { display:grid;gap:0; }
+    .activity-row { display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line); }
+    .activity-row:last-child { border-bottom:0; }
+    .activity-icon { width:34px;height:34px;border-radius:11px;background:var(--lavender);display:grid;place-items:center; }
+    .activity-row strong { display:block;font-size:11px; }
+    .activity-row small { display:block;color:var(--muted);font-size:10px;margin-top:3px; }
+    .story-rail { display:flex;gap:15px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:2px 0 13px; }
+    .story-rail::-webkit-scrollbar { display:none; }
+    .story-card { flex:0 0 min(100%,720px);height:430px;scroll-snap-align:start;position:relative;overflow:hidden;border-radius:23px;padding:clamp(25px,5vw,52px);color:#fffaf0;background:linear-gradient(145deg,#70444a,#a66858);display:flex;flex-direction:column;justify-content:center; }
+    .story-card:nth-child(2n) { background:linear-gradient(145deg,#55624b,#89906b); }
+    .story-card:nth-child(3n) { background:linear-gradient(145deg,#947449,#c09c5c); }
+    .story-card:after { content:"";position:absolute;right:-50px;top:-95px;width:270px;height:270px;border:1px solid #fff4;border-radius:50%;box-shadow:0 0 0 24px #ffffff0d,0 0 0 52px #ffffff08; }
+    .story-card>* { position:relative;z-index:1; }
+    .story-card .eyebrow { color:#f2dfbd; }
+    .story-card h2 { font:400 clamp(29px,5vw,48px)/1.08 "DM Serif Display",Georgia,serif;max-width:570px;margin-bottom:14px; }
+    .story-card p { color:#fff9e7d9;max-width:460px;line-height:1.65;font-size:13px; }
+    .story-number { font:400 clamp(58px,11vw,105px)/1 "DM Serif Display",Georgia,serif;margin:10px 0; }
+    .story-stat-label { font-size:11px;text-transform:uppercase;letter-spacing:1.3px;opacity:.82; }
+    .story-book-list { display:grid;gap:9px;max-width:500px; }
+    .story-book-line { display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid #ffffff35;font-size:12px; }
+    .story-book-line small { margin-left:auto;opacity:.78; }
+    .story-controls { display:flex;align-items:center;justify-content:space-between;margin:9px 0 20px; }
+    .story-controls button { border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:99px;padding:9px 14px;font-size:11px;font-weight:700; }
+    .story-controls button:hover { border-color:var(--gold); }
+    .journal-page { background:#fffaf0;border:1px solid #e6d9c6;border-radius:18px;padding:24px;box-shadow:0 12px 32px #46321d12;position:relative; }
+    .journal-page:before { content:"";position:absolute;left:48px;top:0;bottom:0;border-left:1px solid #dcbab0; }
+    .journal-entry { padding:18px 12px 18px 42px;border-bottom:1px solid #e9dfd0; }
+    .journal-entry:last-child { border-bottom:0; }
+    .journal-quote { font:400 22px/1.35 "DM Serif Display",Georgia,serif;color:#75434a;margin:9px 0; }
+    .journal-entry p { color:#665b50;font:14px/1.7 "DM Serif Display",Georgia,serif;white-space:pre-wrap; }
+    .journal-meta { color:var(--muted);font-size:10px; }
+    .journal-form { display:grid;grid-template-columns:1fr 1fr;gap:12px; }
+    .journal-form label { display:grid;gap:5px;font-size:10px;font-weight:700;color:var(--muted); }
+    .journal-form .field,.journal-form .select { width:100%;min-width:0; }
+    .journal-form .full { grid-column:1/-1; }
+    .journal-form textarea.field { min-height:88px;resize:vertical; }
+    .detail-modal { width:min(760px,100%);display:grid;grid-template-columns:minmax(150px,230px) 1fr;gap:23px;max-height:90vh;overflow:auto; }
+    .detail-cover .cover { width:100%; }
+    .detail-copy h2 { font:400 27px "DM Serif Display",Georgia,serif;margin:3px 0; }
+    .detail-note { border-left:3px solid var(--gold);padding:9px 12px;background:var(--lavender);border-radius:0 10px 10px 0;font-size:11px;line-height:1.55;margin:13px 0; }
+    .detail-review { color:var(--muted);font-size:11px;line-height:1.55; }
+    .activity-empty { color:var(--muted);font-size:11px;padding:16px 0; }
+    body[data-theme="dark"] { --ink:#f0e8dc;--muted:#b6a99b;--purple:#d58d79;--purple-dark:#e0aa92;--lavender:#332e28;--line:#494136;--paper:#25221e;--bg:#191714;--mint:#343a2e;--peach:#40312c;--sage:#a1ae88;--gold:#d0aa67;--wood:#75583f;color-scheme:dark; }
+    body[data-theme="dark"] .sidebar,body[data-theme="dark"] .topbar,body[data-theme="dark"] .bottom-nav { background:color-mix(in srgb,var(--paper) 94%,transparent); }
+    body[data-theme="dark"] .sidebar { border-color:var(--line); }
+    body[data-theme="dark"] .icon-button,body[data-theme="dark"] .panel,body[data-theme="dark"] .goal-card,body[data-theme="dark"] .quiz-group,body[data-theme="dark"] .integration-card,body[data-theme="dark"] .field,body[data-theme="dark"] .select,body[data-theme="dark"] .tab,body[data-theme="dark"] .choice,body[data-theme="dark"] .modal,body[data-theme="dark"] .reader-card,body[data-theme="dark"] .current-reading-card,body[data-theme="dark"] .story-controls button { background-color:var(--paper);color:var(--ink);border-color:var(--line); }
+    body[data-theme="dark"] .hero { background:linear-gradient(120deg,#302b25,#3b3028);color:var(--ink); }
+    body[data-theme="dark"] .hero p,body[data-theme="dark"] .reading-meta { color:var(--muted); }
+    body[data-theme="dark"] .hero .btn.ghost { background:#ffffff0b;color:var(--ink);border-color:var(--line); }
+    body[data-theme="dark"] .stat-card,body[data-theme="dark"] .achievement { background:#2d2a24; }
+    body[data-theme="dark"] .profile-hero,body[data-theme="dark"] .library-intro { background:linear-gradient(120deg,#302f28,#393027); }
+    body[data-theme="dark"] .library-shelf { background:linear-gradient(180deg,#302c26 0%,#39342b 83%,#77583d 83%,#674a33 89%,#795b3f 90%,#684b35 100%);border-color:#5b412e; }
+    body[data-theme="dark"] .journal-page { background:#2b2721;border-color:#55483a; }
+    body[data-theme="dark"] .journal-quote { color:#e0a6a0; }
+    body[data-theme="dark"] .journal-entry p { color:#ddd1c2; }
+    body[data-theme="dark"] .empty { background:var(--paper);border-color:var(--line); }
+    body[data-theme="dark"] .achievement-icon,body[data-theme="dark"] .integration-icon,body[data-theme="dark"] .reader-avatar { background:#3a352c; }
+    body[data-theme="dark"] .spine-move button { background:#25221e;color:#f0e8dc; }
+    body[data-theme="dark"] .mini-track,body[data-theme="dark"] .track { background:#494339; }
+    body[data-theme="dark"] .wrapped-panel { background:linear-gradient(125deg,#302b25,#515b45 65%,#717858); }
+    body[data-theme="dark"] .tagline { color:var(--muted); }
+    body[data-theme="dark"] .modal-backdrop { background:#070605b8; }
+    body[data-theme="dark"] .top-book-row { border-color:var(--line); }
+    body[data-theme="dark"] .library-intro .subhead { color:#d5cabc; }
+    .toast { position:fixed; bottom:94px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; z-index:60; padding:12px 17px; border-radius:12px; background:#38352c; color:white; font-size:12px; box-shadow:0 8px 28px #3e392b33; transition:.25s; }
     .toast.show { transform:translate(-50%,0); opacity:1; }
-    .modal-backdrop { position:fixed; inset:0; z-index:50; background:#20183580; display:grid; place-items:center; padding:20px; backdrop-filter:blur(4px); }
-    .modal { width:min(440px,100%); background:white; border-radius:22px; padding:27px; box-shadow:0 22px 70px #21163e3b; animation:enter .2s ease both; }
+    .modal-backdrop { position:fixed; inset:0; z-index:50; background:#28251e80; display:grid; place-items:center; padding:20px; backdrop-filter:blur(4px); }
+    .modal { width:min(440px,100%); background:var(--paper); border-radius:22px; padding:27px; box-shadow:0 22px 70px #342f243b; animation:enter .2s ease both; }
     .modal-head { display:flex; justify-content:space-between; align-items:start; }
-    .modal-close { background:#f4f1f8; border:0; border-radius:10px; width:32px;height:32px; color:#756d81; font-size:18px; }
+    .modal-close { background:#f1eee5; border:0; border-radius:10px; width:32px;height:32px; color:#756d81; font-size:18px; }
     .stars { display:flex; gap:5px; font-size:28px; color:#dfd9e8; margin:8px 0 18px; }
     .stars button { border:0; background:none; padding:0; color:inherit; font-size:inherit; }
     .stars button.on { color:#f0b547; }
-    .mobile-nav { display:none; }
+    .bottom-nav { display:none; }
+    .bottom-nav button { border:0; background:none; color:var(--muted); display:grid; justify-items:center; gap:4px; padding:7px 12px; min-width:86px; border-radius:10px; font-size:10px; font-weight:600; transition:.2s ease; }
+    .bottom-nav button:hover { color:var(--purple-dark); background:#f3f0e8; }
+    .bottom-nav button.active { color:var(--purple); background:transparent; }
+    .bottom-nav .nav-icon { width:auto; font-size:19px; }
     @media(max-width:1100px) {
-      .sidebar { width:212px; flex-basis:212px; }
-      .main { margin-left:212px; width:calc(100% - 212px); }
+      .sidebar { width:220px; flex-basis:220px; }
+      .main { width:calc(100% - 220px); margin-left:220px; }
       .page { padding-left:30px; padding-right:30px; }
       .topbar { padding:0 30px; }
       .hero-art { right:15px; transform:scale(.88); transform-origin:bottom right; }
       .hero-copy { max-width:55%; }
-      .book-grid { grid-template-columns:repeat(3,minmax(0,1fr)); }
+      .book-grid { grid-template-columns:repeat(4,minmax(0,1fr)); }
     }
     @media(max-width:780px) {
       .sidebar { display:none; }
-      .main { margin:0; width:100%; padding-bottom:70px; }
+      .main { width:100%;margin:0;padding-bottom:90px; }
       .topbar { height:62px; padding:0 19px; }
+      .topbar-identity { gap:0; }
+      .breadcrumb { display:none; }
+      .topbar-brand { display:flex; }
       .page { padding:25px 19px 35px; }
-      .mobile-nav { position:fixed; z-index:30; bottom:0; left:0; right:0; display:flex; justify-content:space-around; padding:7px 8px max(8px,env(safe-area-inset-bottom)); border-top:1px solid var(--line); background:#ffffffed; backdrop-filter:blur(12px); }
-      .mobile-nav button { border:0;background:none;color:#9690a1;display:grid;justify-items:center;gap:3px;padding:4px 8px;font-size:9px;font-weight:700;min-width:55px; }
-      .mobile-nav button span { font-size:18px; }
-      .mobile-nav button.active { color:var(--purple); }
+      .bottom-nav { position:fixed;z-index:30;bottom:0;left:0;right:0;min-height:68px;display:flex;align-items:center;justify-content:space-around;gap:0;padding:6px 6px max(7px,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(16px); }
+      .bottom-nav button { flex:1;min-width:0;display:grid;justify-items:center;gap:3px;padding:5px 2px;color:var(--muted);font-size:9px; }
+      .bottom-nav button.active { color:var(--purple);background:transparent; }
+      .bottom-nav .nav-icon { width:auto;font-size:18px; }
+      .bottom-nav { min-height:68px; justify-content:space-around; gap:0; padding:6px 6px max(7px,env(safe-area-inset-bottom)); }
+      .bottom-nav button { flex:1; min-width:0; display:grid; gap:3px; padding:5px 2px; font-size:9px; }
+      .bottom-nav .nav-icon { font-size:18px; }
       .tagline { display:none; }
       .hero { padding:28px 24px; min-height:260px; }
       .hero-copy { max-width:68%; }
@@ -246,35 +374,53 @@
       .stat-icon { width:36px;height:36px;flex-basis:36px; }
       .stat-card strong { font-size:17px; }
       .book-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:11px; }
-      .cover { height:150px; }
-      .cover-book { width:91px;height:121px; }
-      .book-info { padding:11px; }
+      .cover { height:auto; }
+      .cover-book { width:100%;height:100%; }
+      .book-info { padding:11px 1px 2px; }
       .book-info h3 { font-size:12px; }
       .split,.wrapped-details { grid-template-columns:1fr; }
       .wrapped-stats { grid-template-columns:repeat(2,1fr);gap:9px; }
       .wrapped-stat { min-height:110px;padding:15px; }
       .wrapped-stat strong { font-size:23px; }
-      .goals-grid,.quiz-grid { grid-template-columns:1fr; }
+      .goals-grid,.quiz-grid,.integration-grid { grid-template-columns:1fr; }
+      .journal-form { grid-template-columns:1fr; }
+      .journal-form .full { grid-column:auto; }
+      .detail-modal { grid-template-columns:100px minmax(0,1fr);gap:15px;padding:20px; }
+      .detail-copy { min-width:0; }
+      .story-card { height:390px; }
       .wrapped-hero { padding:27px 23px; }
       .wrapped-hero h1 { font-size:35px; }
     }
     @media(max-width:420px) {
       .hero { min-height:260px; }
       .hero-copy { max-width:100%; }
-      .hero-art { opacity:.25; right:-50px; }
+      .hero-art { opacity:.14; right:-50px; z-index:0; }
       .hero h1 { max-width:280px; }
       .hero p { max-width:260px; }
       .hero .btn { position:relative;z-index:3; }
       .section-heading { align-items:start; }
       .wrapped-hero:after { right:-45px; }
+      .detail-modal { grid-template-columns:1fr; }
+      .detail-cover { width:132px; }
     }
     @media(prefers-reduced-motion:reduce) { *,*:before,*:after { animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important; } }
+    .sidebar { display:none; }
+    .main { width:100%;margin:0;padding-bottom:110px; }
+    .bottom-nav { position:fixed;z-index:30;bottom:18px;left:50%;right:auto;transform:translateX(-50%);width:min(660px,calc(100% - 32px));min-height:68px;display:flex;align-items:center;justify-content:space-around;gap:4px;padding:7px 10px;border:1px solid var(--line);border-radius:18px;background:color-mix(in srgb,var(--paper) 96%,transparent);backdrop-filter:blur(16px);box-shadow:0 12px 32px #32271920; }
+    .bottom-nav button { flex:1;min-width:0;display:grid;justify-items:center;gap:4px;padding:7px 9px;color:var(--muted);font-size:10px; }
+    .bottom-nav button.active { color:var(--purple);background:var(--lavender); }
+    @media(max-width:780px) {
+      .main { padding-bottom:92px; }
+      .bottom-nav { bottom:0;left:0;right:0;transform:none;width:100%;min-height:68px;border:0;border-top:1px solid var(--line);border-radius:0;padding:6px 6px max(7px,env(safe-area-inset-bottom));box-shadow:0 -8px 24px #32271910; }
+      .bottom-nav button { gap:3px;padding:5px 2px;font-size:9px; }
+      .bottom-nav button.active { background:transparent; }
+    }
   </style>
 </head>
 <body>
   <div class="app">
     <aside class="sidebar">
-      <div class="brand"><span class="brand-mark">b</span> bookie</div>
+      <div class="brand"><span class="brand-mark">B</span> Bookmarked</div>
       <div class="tagline">Your reading, wrapped.</div>
       <div class="nav-label">YOUR SPACE</div>
       <nav class="nav" id="sideNav"></nav>
@@ -285,9 +431,10 @@
     </aside>
     <main class="main">
       <header class="topbar">
-        <div class="breadcrumb"><strong id="crumb">Home</strong> <span id="crumbTail"></span></div>
+        <div class="topbar-identity"><div class="topbar-brand"><span class="brand-mark">B</span> Bookmarked</div><div class="breadcrumb"><strong id="crumb">Home</strong> <span id="crumbTail"></span></div></div>
         <div class="top-actions">
           <button class="icon-button" aria-label="Search books" data-page="discover">⌕</button>
+          <button class="icon-button" aria-label="Toggle dark mode" id="themeToggle">☾</button>
           <button class="icon-button" aria-label="Notifications" id="notifications">♧<i class="top-dot"></i></button>
           <div class="avatar" style="width:34px;height:34px;font-size:16px">🌻</div>
         </div>
@@ -295,55 +442,73 @@
       <div id="view"></div>
     </main>
   </div>
-  <nav class="mobile-nav" id="mobileNav"></nav>
+  <nav class="bottom-nav" id="mobileNav" aria-label="Main navigation"></nav>
   <div id="modalRoot"></div>
   <div class="toast" id="toast"></div>
   <script>
     const books = [
-      {id:"midnight-library",title:"The Midnight Library",author:"Matt Haig",genre:"Fantasy",rating:4.2,pages:304,year:2020,mood:["Thought-Provoking","Cozy"],trope:["Second Chance Romance"],length:"Medium",pace:"Medium",kind:"Standalone",symbol:"☾",cover:"#b8a7df",ink:"#332950",desc:"Between life and death there is a library, and within that library, the shelves go on forever.",why:"A little magical, a little cozy — right in your thoughtful, feel-good lane.",pop:94},
-      {id:"seven-husbands",title:"The Seven Husbands of Evelyn Hugo",author:"Taylor Jenkins Reid",genre:"Historical Fiction",rating:4.6,pages:400,year:2017,mood:["Emotional","Romantic"],trope:["Second Chance Romance"],length:"Long",pace:"Fast",kind:"Standalone",symbol:"✦",cover:"#dda878",ink:"#593d38",desc:"Aging and reclusive Hollywood movie icon Evelyn Hugo is finally ready to tell the truth about her glamorous and scandalous life.",why:"You love emotional stories with unforgettable characters and a touch of old-school glamour.",pop:99},
-      {id:"fourth-wing",title:"Fourth Wing",author:"Rebecca Yarros",genre:"Fantasy",rating:4.4,pages:528,year:2023,mood:["Adventurous","Romantic"],trope:["Enemies to Lovers","Chosen One"],length:"Long",pace:"Fast",kind:"Series",symbol:"🐉",cover:"#a95f57",ink:"#fff0d8",desc:"Twenty-year-old Violet Sorrengail is supposed to enter the Scribe Quadrant, but her mother has other plans.",why:"Dragons, high stakes, and a delicious enemies-to-lovers arc? This one's made for you.",pop:98},
-      {id:"house-cerulean",title:"The House in the Cerulean Sea",author:"TJ Klune",genre:"Fantasy",rating:4.4,pages:394,year:2020,mood:["Cozy","Lighthearted"],trope:["Found Family"],length:"Long",pace:"Slow",kind:"Standalone",symbol:"☁",cover:"#72b5c5",ink:"#f4fffa",desc:"A case worker visits a remote orphanage where six dangerous children and their charming caretaker await.",why:"Pure found-family comfort with a generous sprinkle of magic.",pop:91},
-      {id:"daisy-jones",title:"Daisy Jones & The Six",author:"Taylor Jenkins Reid",genre:"Contemporary Fiction",rating:4.2,pages:355,year:2019,mood:["Emotional","Adventurous"],trope:["Friends to Lovers"],length:"Medium",pace:"Fast",kind:"Standalone",symbol:"♫",cover:"#e8ad61",ink:"#553f30",desc:"The rise and fall of an iconic 1970s rock band, told through the voices of its members.",why:"A quick, immersive read that hits all the emotional notes.",pop:95},
-      {id:"song-achilles",title:"The Song of Achilles",author:"Madeline Miller",genre:"Fantasy",rating:4.3,pages:416,year:2011,mood:["Emotional","Romantic"],trope:["Friends to Lovers"],length:"Long",pace:"Slow",kind:"Standalone",symbol:"☀",cover:"#d7b27c",ink:"#57442d",desc:"A retelling of the Iliad through the story of Patroclus and his extraordinary bond with Achilles.",why:"For your romantic side and your love of stories that stay with you.",pop:93},
-      {id:"silent-patient",title:"The Silent Patient",author:"Alex Michaelides",genre:"Thriller",rating:4.1,pages:336,year:2019,mood:["Suspenseful","Dark"],trope:["Mystery Investigation"],length:"Medium",pace:"Fast",kind:"Standalone",symbol:"◉",cover:"#8aa09e",ink:"#233533",desc:"Alicia Berenson's life is seemingly perfect. Until one evening, she shoots her husband five times and never speaks again.",why:"A twisty page-turner for when you want something darker and impossible to put down.",pop:96},
-      {id:"educated",title:"Educated",author:"Tara Westover",genre:"Nonfiction",rating:4.5,pages:334,year:2018,mood:["Thought-Provoking","Emotional"],trope:["Adventure Quest"],length:"Medium",pace:"Medium",kind:"Standalone",symbol:"✎",cover:"#9ebc9d",ink:"#2e492f",desc:"Born to survivalists in the mountains of Idaho, Tara Westover was seventeen the first time she set foot in a classroom.",why:"A moving, perspective-shifting true story for your curious mind.",pop:92},
-      {id:"love-hypothesis",title:"The Love Hypothesis",author:"Ali Hazelwood",genre:"Romance",rating:4.0,pages:384,year:2021,mood:["Funny","Romantic"],trope:["Enemies to Lovers","Slow Burn"],length:"Long",pace:"Fast",kind:"Standalone",symbol:"♡",cover:"#c76d79",ink:"#fff0ea",desc:"A fake-dating arrangement between two scientists turns out to be a lot more complicated than either expected.",why:"Your slow-burn, enemies-to-lovers checklist is basically this book's whole personality.",pop:97},
-      {id:"poppy-war",title:"The Poppy War",author:"R. F. Kuang",genre:"Fantasy",rating:4.1,pages:544,year:2018,mood:["Dark","Adventurous"],trope:["Chosen One"],length:"Long",pace:"Fast",kind:"Series",symbol:"火",cover:"#a7443e",ink:"#ffe6bd",desc:"An orphan from the south of the Nikara Empire aces the Keju and surprises everyone by gaining admission to an elite military school.",why:"Complex world-building and high-stakes fantasy for your adventurous streak.",pop:88},
-      {id:"murder-orient",title:"Murder on the Orient Express",author:"Agatha Christie",genre:"Mystery",rating:4.2,pages:256,year:1934,mood:["Suspenseful","Cozy"],trope:["Mystery Investigation"],length:"Short",pace:"Fast",kind:"Standalone",symbol:"♧",cover:"#61918d",ink:"#f5f2d9",desc:"Just after midnight, a snowdrift stops the Orient Express in its tracks. By morning, a passenger is dead.",why:"A clever, classic mystery that fits perfectly into a cozy reading evening.",pop:90},
-      {id:"project-hail",title:"Project Hail Mary",author:"Andy Weir",genre:"Sci-Fi",rating:4.5,pages:496,year:2021,mood:["Adventurous","Funny"],trope:["Adventure Quest"],length:"Long",pace:"Fast",kind:"Standalone",symbol:"✧",cover:"#e5b95f",ink:"#443a2b",desc:"Ryland Grace is the sole survivor on a desperate, last-chance mission to save humanity — and he may not be alone.",why:"Big-hearted, funny sci-fi adventure with the can't-stop-reading pace you like.",pop:96}
+      {id:"midnight-library",title:"The Midnight Library",author:"Matt Haig",genre:"Fantasy",rating:4.2,pages:304,year:2020,mood:["Thought-Provoking","Cozy"],trope:["Second Chance Romance"],length:"Medium",pace:"Medium",kind:"Standalone",symbol:"☾",cover:"#8a795c",ink:"#fff8e9",desc:"Between life and death there is a library, and within that library, the shelves go on forever.",why:"A little magical, a little cozy — right in your thoughtful, feel-good lane.",pop:94},
+      {id:"seven-husbands",title:"The Seven Husbands of Evelyn Hugo",author:"Taylor Jenkins Reid",genre:"Historical Fiction",rating:4.6,pages:400,year:2017,mood:["Emotional","Romantic"],trope:["Second Chance Romance"],length:"Long",pace:"Fast",kind:"Standalone",symbol:"✦",cover:"#a9684e",ink:"#fff4e5",desc:"Aging and reclusive Hollywood movie icon Evelyn Hugo is finally ready to tell the truth about her glamorous and scandalous life.",why:"You love emotional stories with unforgettable characters and a touch of old-school glamour.",pop:99},
+      {id:"fourth-wing",title:"Fourth Wing",author:"Rebecca Yarros",genre:"Fantasy",rating:4.4,pages:528,year:2023,mood:["Adventurous","Romantic"],trope:["Enemies to Lovers","Chosen One"],length:"Long",pace:"Fast",kind:"Series",symbol:"🐉",cover:"#805448",ink:"#fff0d8",desc:"Twenty-year-old Violet Sorrengail is supposed to enter the Scribe Quadrant, but her mother has other plans.",why:"Dragons, high stakes, and a delicious enemies-to-lovers arc? This one's made for you.",pop:98},
+      {id:"house-cerulean",title:"The House in the Cerulean Sea",author:"TJ Klune",genre:"Fantasy",rating:4.4,pages:394,year:2020,mood:["Cozy","Lighthearted"],trope:["Found Family"],length:"Long",pace:"Slow",kind:"Standalone",symbol:"☁",cover:"#76836b",ink:"#f7f5e9",desc:"A case worker visits a remote orphanage where six dangerous children and their charming caretaker await.",why:"Pure found-family comfort with a generous sprinkle of magic.",pop:91},
+      {id:"daisy-jones",title:"Daisy Jones & The Six",author:"Taylor Jenkins Reid",genre:"Contemporary Fiction",rating:4.2,pages:355,year:2019,mood:["Emotional","Adventurous"],trope:["Friends to Lovers"],length:"Medium",pace:"Fast",kind:"Standalone",symbol:"♫",cover:"#b78550",ink:"#fff5e3",desc:"The rise and fall of an iconic 1970s rock band, told through the voices of its members.",why:"A quick, immersive read that hits all the emotional notes.",pop:95},
+      {id:"song-achilles",title:"The Song of Achilles",author:"Madeline Miller",genre:"Fantasy",rating:4.3,pages:416,year:2011,mood:["Emotional","Romantic"],trope:["Friends to Lovers"],length:"Long",pace:"Slow",kind:"Standalone",symbol:"☀",cover:"#9a8058",ink:"#fff5e6",desc:"A retelling of the Iliad through the story of Patroclus and his extraordinary bond with Achilles.",why:"For your romantic side and your love of stories that stay with you.",pop:93},
+      {id:"silent-patient",title:"The Silent Patient",author:"Alex Michaelides",genre:"Thriller",rating:4.1,pages:336,year:2019,mood:["Suspenseful","Dark"],trope:["Mystery Investigation"],length:"Medium",pace:"Fast",kind:"Standalone",symbol:"◉",cover:"#66736a",ink:"#f4f0e2",desc:"Alicia Berenson's life is seemingly perfect. Until one evening, she shoots her husband five times and never speaks again.",why:"A twisty page-turner for when you want something darker and impossible to put down.",pop:96},
+      {id:"educated",title:"Educated",author:"Tara Westover",genre:"Nonfiction",rating:4.5,pages:334,year:2018,mood:["Thought-Provoking","Emotional"],trope:["Adventure Quest"],length:"Medium",pace:"Medium",kind:"Standalone",symbol:"✎",cover:"#818b6d",ink:"#fff7e6",desc:"Born to survivalists in the mountains of Idaho, Tara Westover was seventeen the first time she set foot in a classroom.",why:"A moving, perspective-shifting true story for your curious mind.",pop:92},
+      {id:"love-hypothesis",title:"The Love Hypothesis",author:"Ali Hazelwood",genre:"Romance",rating:4.0,pages:384,year:2021,mood:["Funny","Romantic"],trope:["Enemies to Lovers","Slow Burn"],length:"Long",pace:"Fast",kind:"Standalone",symbol:"♡",cover:"#b37362",ink:"#fff4e9",desc:"A fake-dating arrangement between two scientists turns out to be a lot more complicated than either expected.",why:"Your slow-burn, enemies-to-lovers checklist is basically this book's whole personality.",pop:97},
+      {id:"poppy-war",title:"The Poppy War",author:"R. F. Kuang",genre:"Fantasy",rating:4.1,pages:544,year:2018,mood:["Dark","Adventurous"],trope:["Chosen One"],length:"Long",pace:"Fast",kind:"Series",symbol:"火",cover:"#804b3d",ink:"#fff0d8",desc:"An orphan from the south of the Nikara Empire aces the Keju and surprises everyone by gaining admission to an elite military school.",why:"Complex world-building and high-stakes fantasy for your adventurous streak.",pop:88},
+      {id:"murder-orient",title:"Murder on the Orient Express",author:"Agatha Christie",genre:"Mystery",rating:4.2,pages:256,year:1934,mood:["Suspenseful","Cozy"],trope:["Mystery Investigation"],length:"Short",pace:"Fast",kind:"Standalone",symbol:"♧",cover:"#66776a",ink:"#f6f1df",desc:"Just after midnight, a snowdrift stops the Orient Express in its tracks. By morning, a passenger is dead.",why:"A clever, classic mystery that fits perfectly into a cozy reading evening.",pop:90},
+      {id:"project-hail",title:"Project Hail Mary",author:"Andy Weir",genre:"Sci-Fi",rating:4.5,pages:496,year:2021,mood:["Adventurous","Funny"],trope:["Adventure Quest"],length:"Long",pace:"Fast",kind:"Standalone",symbol:"✧",cover:"#b69553",ink:"#fff6e4",desc:"Ryland Grace is the sole survivor on a desperate, last-chance mission to save humanity — and he may not be alone.",why:"Big-hearted, funny sci-fi adventure with the can't-stop-reading pace you like.",pop:96}
     ];
-    const navItems = [{id:"home",label:"Home",icon:"⌂"},{id:"discover",label:"Discover",icon:"⌕"},{id:"wrapped",label:"Reading Wrapped",icon:"✧"},{id:"library",label:"My Library",icon:"▣"},{id:"profile",label:"Profile",icon:"☻"}];
+    const navItems = [{id:"home",label:"Home",icon:"⌂"},{id:"discover",label:"Discover",icon:"⌕"},{id:"library",label:"Bookshelf",icon:"▣"},{id:"wrapped",label:"Wrapped",icon:"✧"},{id:"profile",label:"Profile",icon:"☻"}];
     const genreOptions=["Fantasy","Romance","Mystery","Thriller","Sci-Fi","Horror","Historical Fiction","Contemporary Fiction","Nonfiction","Young Adult"];
     const moodOptions=["Cozy","Adventurous","Emotional","Funny","Dark","Romantic","Thought-Provoking","Lighthearted","Suspenseful"];
     const tropeOptions=["Enemies to Lovers","Found Family","Slow Burn","Chosen One","Friends to Lovers","Mystery Investigation","Second Chance Romance","Adventure Quest"];
     const defaults = {
-      saved:["house-cerulean","project-hail"], finished:["midnight-library","seven-husbands","silent-patient","daisy-jones","song-achilles"], reading:["fourth-wing"], favorites:["seven-husbands","midnight-library"], ratings:{"midnight-library":5,"seven-husbands":5,"silent-patient":4,"daisy-jones":4,"song-achilles":5}, goals:{books:24,pages:10000}, quiz:{genres:["Fantasy","Romance","Mystery"],moods:["Cozy","Adventurous","Emotional"],tropes:["Found Family","Enemies to Lovers","Slow Burn"],length:"No preference",pace:"No preference",kind:"No preference",complexity:"No preference"}
+      saved:["house-cerulean","project-hail"], finished:["midnight-library","seven-husbands","silent-patient","daisy-jones","song-achilles"], reading:["fourth-wing"], dnf:["poppy-war"], favorites:["seven-husbands","midnight-library"], ratings:{"midnight-library":5,"seven-husbands":5,"silent-patient":4,"daisy-jones":4,"song-achilles":5}, progress:{"fourth-wing":42}, journal:{"seven-husbands":{rating:5,quote:"People think that intimacy is about sex. But intimacy is about truth.",thoughts:"I loved seeing Evelyn choose her own story, even when it hurt.",character:"Evelyn Hugo",mood:"Emotional",started:"2026-02-02",finished:"2026-02-08",notes:"Read this over a rainy weekend. Still thinking about the ending."}}, activity:[{type:"Rated",id:"song-achilles",date:"Today"},{type:"Finished",id:"daisy-jones",date:"Yesterday"},{type:"Added to favorites",id:"seven-husbands",date:"This week"}], shelfOrder:{}, integrations:{audible:false,kindle:false}, goals:{books:24,pages:10000}, quiz:{genres:["Fantasy","Romance","Mystery"],moods:["Cozy","Adventurous","Emotional"],tropes:["Found Family","Enemies to Lovers","Slow Burn"],length:"No preference",pace:"No preference",kind:"No preference",complexity:"No preference"}
     };
     let state;
-    try { state = Object.assign({},defaults,JSON.parse(localStorage.getItem("bookie-state")||"{}")); } catch { state = {...defaults}; }
+    try { state = Object.assign({},defaults,JSON.parse(localStorage.getItem("bookmarked-state")||localStorage.getItem("leaf-and-lore-state")||localStorage.getItem("bookie-state")||"{}")); } catch { state = {...defaults}; }
     state.quiz = {...defaults.quiz,...state.quiz};
     state.goals = {...defaults.goals,...state.goals};
-    state.saved ||= []; state.finished ||= []; state.reading ||= []; state.favorites ||= []; state.ratings ||= {};
-    let page = "home", recTab="For You", libraryTab="Currently Reading", discoverTab="For You", searchQuery="", genreFilter="All genres", moodFilter="All moods", tropeFilter="All tropes", authorFilter="All authors", lengthFilter="Any length", ratingFilter="Any rating", popularityFilter="Any popularity", sortFilter="popular", modalBook=null;
+    state.integrations = {...defaults.integrations,...state.integrations};
+    state.progress = {...defaults.progress,...state.progress};
+    state.journal = {...defaults.journal,...state.journal};
+    state.shelfOrder = {...defaults.shelfOrder,...state.shelfOrder};
+    state.activity ||= [...defaults.activity];
+    state.saved ||= []; state.finished ||= []; state.reading ||= []; state.dnf ||= [...defaults.dnf]; state.favorites ||= []; state.ratings ||= {};
+    let page = "home", recTab="For You", libraryTab="Currently Reading", discoverTab="For You", searchQuery="", genreFilter="All genres", moodFilter="All moods", tropeFilter="All tropes", authorFilter="All authors", lengthFilter="Any length", ratingFilter="Any rating", popularityFilter="Any popularity", sortFilter="popular", modalBook=null, shelfEditKey=null, draggedSpine=null;
     const $ = (s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
-    const persist=()=>localStorage.setItem("bookie-state",JSON.stringify(state));
+    const themeKey="bookmarked-theme";
+    document.body.dataset.theme=localStorage.getItem(themeKey)==="dark"?"dark":"light";
+    const persist=()=>localStorage.setItem("bookmarked-state",JSON.stringify(state));
     const getBook=id=>books.find(b=>b.id===id);
+    const bookProgress=id=>state.finished.includes(id)?100:Math.max(0,Math.min(100,Number(state.progress[id]||0)));
     const toast=msg=>{const el=$("#toast");el.textContent=msg;el.classList.add("show");clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove("show"),2300)};
     const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':'&quot;',"'":"&#39;"}[c]));
+    function recordActivity(type,id){
+      state.activity.unshift({type,id,date:new Date().toLocaleDateString(undefined,{month:"short",day:"numeric"})});
+      state.activity=state.activity.slice(0,12);
+    }
     function renderNav(){
-      const make=mobile=>navItems.map(n=>`<button class="${page===n.id?"active":""}" data-page="${n.id}">${mobile?`<span>${n.icon}</span>${n.label==="Reading Wrapped"?"Wrapped":n.label==="My Library"?"Library":n.label}`:`<span class="nav-icon">${n.icon}</span>${n.label}`}</button>`).join("");
-      $("#sideNav").innerHTML=make(false);$("#mobileNav").innerHTML=make(true);
+      const make=()=>navItems.map(n=>`<button class="${page===n.id?"active":""}" data-page="${n.id}" aria-current="${page===n.id?"page":"false"}"><span class="nav-icon">${n.icon}</span><span>${n.label}</span></button>`).join("");
+      $("#sideNav").innerHTML=make();$("#mobileNav").innerHTML=make();
       $("#goalMini").innerHTML=`<div class="goal-mini-title">📚 Your yearly goal</div><small>${state.finished.length} of ${state.goals.books} books read</small><div class="mini-track"><span style="width:${Math.min(100,state.finished.length/state.goals.books*100)}%"></span></div>`;
       $("#crumb").textContent=navItems.find(n=>n.id===page)?.label||"Home";
       $("#crumbTail").textContent=page==="home"?" / Your reading, wrapped.":"";
+      $("#themeToggle").textContent=document.body.dataset.theme==="dark"?"☀":"☾";
     }
     function cover(b,tag=""){
       return `<div class="cover" style="--cover:${b.cover};--cover-ink:${b.ink}">${tag?`<span class="cover-tag">${tag}</span>`:""}<button class="bookmark ${state.saved.includes(b.id)?"saved":""}" data-save="${b.id}" aria-label="${state.saved.includes(b.id)?"Remove from":"Save to"} reading list">${state.saved.includes(b.id)?"♥":"♡"}</button><div class="cover-book" style="--cover:${b.cover};--cover-ink:${b.ink}"><span class="cover-symbol">${b.symbol}</span><strong>${esc(b.title)}</strong><small>${esc(b.author)}</small></div></div>`;
     }
     function bookCard(b,options={}){
       const rating=state.ratings[b.id]||b.rating;
-      return `<article class="book-card">${cover(b,options.tag||"")}<div class="book-info"><h3 title="${esc(b.title)}">${esc(b.title)}</h3><div class="book-author">${esc(b.author)}</div><div class="book-meta"><span class="genre-pill">${esc(b.genre)}</span><span class="rating">★ ${Number(rating).toFixed(1)}</span></div>${options.why?`<p class="why"><b>Picked for you:</b> ${esc(b.why)}</p>`:""}${options.library?`<div style="display:flex;gap:6px"><button class="btn small secondary" style="flex:1" data-rate="${b.id}">★ Rate</button><button class="btn small ${state.favorites.includes(b.id)?"secondary":"ghost"}" style="flex:1" data-favorite="${b.id}">${state.favorites.includes(b.id)?"♥ Favorite":"♡ Favorite"}</button>${!state.finished.includes(b.id)?`<button class="btn small" style="flex:1" data-complete="${b.id}">Finished</button>`:`<button class="btn small ghost" style="flex:1" data-rate="${b.id}">✓ Read</button>`}</div>`:`<button class="btn small ${state.saved.includes(b.id)?"secondary":""}" data-save="${b.id}">${state.saved.includes(b.id)?"✓ Saved to list":"+ Save to reading list"}</button>`}</div></article>`;
+      const libraryActions=options.library?`<div class="library-actions">
+        <button class="btn small secondary" data-rate="${b.id}">★ Rate</button>
+        <button class="btn small ${state.favorites.includes(b.id)?"secondary":"ghost"}" data-favorite="${b.id}">${state.favorites.includes(b.id)?"♥ Favorite":"♡ Favorite"}</button>
+        ${libraryTab==="Did Not Finish"?`<button class="btn small" data-restore-dnf="${b.id}">Try again</button>`:!state.finished.includes(b.id)&&!state.dnf.includes(b.id)?`<button class="btn small" data-complete="${b.id}">Finished</button><button class="btn small ghost" data-dnf="${b.id}">DNF</button>`:`<span class="genre-pill" style="align-self:center;justify-self:center">${state.finished.includes(b.id)?"✓ Finished":"DNF"}</span>`}
+      </div>`:`<button class="btn small ${state.saved.includes(b.id)?"secondary":""}" data-save="${b.id}">${state.saved.includes(b.id)?"✓ Saved to list":"+ Save to reading list"}</button>`;
+      return `<article class="book-card">${cover(b,options.tag||"")}<div class="book-info"><h3 title="${esc(b.title)}">${esc(b.title)}</h3><div class="book-author">${esc(b.author)}</div><div class="book-meta"><span class="genre-pill">${esc(b.genre)}</span><span class="rating">★ ${Number(rating).toFixed(1)}</span></div>${options.why?`<p class="why"><b>Picked for you:</b> ${esc(b.why)}</p>`:""}${libraryActions}</div></article>`;
     }
     function panelHeader(title,desc,action="",pageId=""){
       return `<div class="section-heading"><div><h2>${title}</h2><p class="subhead">${desc}</p></div>${action?`<button class="text-link" data-page="${pageId}">${action} →</button>`:""}</div>`;
@@ -387,14 +552,25 @@
     }
     function home(){
       const picks=recommendations("For You");
+      const currentBook=state.reading.map(getBook).find(Boolean);
+      const readingHero=currentBook?`<section class="hero"><div class="hero-copy"><div class="eyebrow">Currently on your nightstand</div><h1>${esc(currentBook.title)}</h1><p>${esc(currentBook.author)} is waiting right where you left off. Pick up your story whenever you’re ready.</p><div class="reading-meta"><span>${esc(currentBook.genre)}</span><span>${currentBook.pages} pages</span></div><div class="reading-actions"><button class="btn" data-complete="${currentBook.id}">Mark as finished</button><button class="btn ghost" data-dnf="${currentBook.id}">Set aside</button></div></div><div class="hero-art" aria-hidden="true"><div class="hero-book" style="--cover:${currentBook.cover};--cover-ink:${currentBook.ink}"><span>${currentBook.symbol}</span><strong>${esc(currentBook.title)}</strong><small>${esc(currentBook.author)}</small></div></div></section>`:`<section class="hero"><div class="hero-copy"><div class="eyebrow">Your next chapter</div><h1>No book on your nightstand yet.</h1><p>Choose a new read and it’ll be waiting here whenever you come back.</p><button class="btn" data-page="discover">Find a book to read →</button></div><div class="hero-art" aria-hidden="true"><div class="hero-book" style="--cover:#8a795c;--cover-ink:#fff8e9"><span>✦</span><strong>YOUR NEXT READ</strong><small>DISCOVER A STORY</small></div></div></section>`;
+      const currentBooks=state.reading.map(getBook).filter(Boolean);
+      const similarReaders=[{name:"Maya R.",avatar:"🌿",vibe:"Fantasy + found family",book:"house-cerulean"},{name:"Jules K.",avatar:"📚",vibe:"Big feelings, slow burns",book:"love-hypothesis"},{name:"Em S.",avatar:"☕",vibe:"Cozy mysteries",book:"murder-orient"}];
+      const differentBooks=books.filter(b=>!state.quiz.genres.includes(b.genre)).slice(0,4);
+      const activityRows=state.activity.slice(0,4).map(item=>{const b=getBook(item.id);return b?`<div class="activity-row"><span class="activity-icon">${item.type==="Rated"?"★":item.type==="Finished"?"✓":"♡"}</span><div><strong>${esc(item.type)} <em>${esc(b.title)}</em></strong><small>${esc(item.date||"Recently")} · ${esc(b.author)}</small></div></div>`:""}).join("");
       return `<div class="page">
-        <section class="hero"><div class="hero-copy"><div class="eyebrow">A little more you-time</div><h1>Your reading,<br>wrapped. 📚</h1><p>Meet your next favorite book, celebrate the pages you’ve turned, and make your reading year feel like a story worth sharing.</p><button class="btn" data-page="discover">Find my next read <span aria-hidden="true">→</span></button><button class="btn ghost" data-page="wrapped">See my Wrapped</button></div><div class="hero-art" aria-hidden="true"><div class="hero-book back"><span>☁</span><strong>GOOD<br>THINGS</strong><small>A STORY FOR YOU</small></div><div class="hero-book"><span>✿</span><strong>THE<br>WILDFLOWER</strong><small>YOUR NEXT CHAPTER</small></div></div></section>
+        ${readingHero}
         <div class="section-heading"><div><h2>Your reading year so far</h2><p class="subhead">Look at you go, Alex. Keep turning those pages.</p></div><button class="text-link" data-page="wrapped">Full Wrapped →</button></div>
         <div class="stats-grid"><div class="stat-card"><div class="stat-icon">📚</div><div><strong>${state.finished.length}</strong><small>Books finished</small></div></div><div class="stat-card"><div class="stat-icon">📖</div><div><strong>${state.finished.reduce((n,id)=>n+(getBook(id)?.pages||0),0).toLocaleString()}</strong><small>Pages turned</small></div></div><div class="stat-card"><div class="stat-icon">⏱️</div><div><strong>${Math.max(1,Math.round(state.finished.reduce((n,id)=>n+(getBook(id)?.pages||0),0)/35))}h</strong><small>Reading time</small></div></div><div class="stat-card"><div class="stat-icon">✨</div><div><strong>${state.finished.length?((state.finished.reduce((n,id)=>n+Number(state.ratings[id]||getBook(id)?.rating||0),0)/state.finished.length).toFixed(1)):"—"} ★</strong><small>Average rating</small></div></div></div>
-        ${panelHeader("Made for your bookshelf","Thoughtfully picked from your favorite genres, moods & tropes.","See all","discover")}
-        <div class="book-grid">${picks.map(b=>bookCard(b,{why:true})).join("")}</div>
-        <div class="section-heading"><div><h2>Your little corner</h2><p class="subhead">A peek at your reading life.</p></div></div>
-        <div class="split"><div class="panel wrapped-panel"><div class="eyebrow">Your 2026 reading story</div><h2>${personality().name}</h2><p>${personality().desc}</p><div class="wrapped-pill">💜 ${state.finished.length} books</div><div class="wrapped-pill">✨ ${topGenre()}</div><br><button class="btn small" data-page="wrapped">Open my Wrapped →</button></div><div class="panel goal-panel"><div class="eyebrow">A goal worth keeping</div><h3>Books to read this year</h3><div class="goal-big">${state.finished.length} <span>of ${state.goals.books} books</span></div><div class="track"><span style="width:${Math.min(100,state.finished.length/state.goals.books*100)}%"></span></div><div class="goal-foot"><span>${Math.max(0,state.goals.books-state.finished.length)} to go — you’ve got this!</span><span>${Math.min(100,Math.round(state.finished.length/state.goals.books*100))}%</span></div><button class="text-link" style="align-self:flex-start;margin:11px 0 0 -6px" data-page="profile">Manage goals →</button></div></div>
+        ${panelHeader("Currently reading","Your open stories, with your place saved.","Open bookshelf","library")}
+        <div class="split"><div>${currentBooks.length?currentBooks.map(b=>`<div class="current-reading-card" style="margin-bottom:10px"><div class="mini-cover" style="--cover:${b.cover};color:${b.ink}">${b.symbol}</div><div class="current-reading-copy"><div class="eyebrow">${esc(b.genre)} · ${b.pages} pages</div><h3>${esc(b.title)}</h3><p class="subhead">${esc(b.author)}</p><div class="track"><span style="width:${bookProgress(b.id)}%"></span></div><div class="progress-control"><small data-progress-label="${b.id}">${bookProgress(b.id)}%</small><input type="range" min="0" max="99" value="${bookProgress(b.id)}" data-progress="${b.id}" aria-label="Reading progress for ${esc(b.title)}"></div></div></div>`).join(""):`<div class="empty"><strong>Your reading nook is ready</strong>Start a book from your bookshelf to track your place.</div>`}</div><section class="panel"><div class="eyebrow">Little by little</div><h3>Books to read this year</h3><div class="goal-big">${state.finished.length} <span>of ${state.goals.books}</span></div><div class="track"><span style="width:${Math.min(100,state.finished.length/state.goals.books*100)}%"></span></div><div class="goal-foot"><span>${Math.max(0,state.goals.books-state.finished.length)} left on your list</span><span>${Math.min(100,Math.round(state.finished.length/state.goals.books*100))}%</span></div></section></div>
+        ${panelHeader("Because you loved…","Recommendations drawn from your favorites, genres and reading style.","Discover more","discover")}
+        <div class="carousel-row">${picks.map(b=>bookCard(b,{why:true})).join("")}</div>
+        ${panelHeader("Popular with readers like you","Readers with similar shelves are enjoying these.","Explore","discover")}
+        <div class="reader-row">${similarReaders.map(r=>{const b=getBook(r.book);return `<article class="reader-card"><div class="reader-avatar">${r.avatar}</div><div><strong>${r.name}</strong><small>${r.vibe}</small><div class="reader-book">Also loved: ${esc(b.title)}</div></div></article>`}).join("")}</div>
+        ${panelHeader("Try something different","A small step outside your usual reading orbit.")}
+        <div class="carousel-row">${differentBooks.map(b=>bookCard(b,{why:true})).join("")}</div>
+        <div class="split"><section class="panel"><div class="section-heading" style="margin-top:0"><div><h2>Recent activity</h2><p class="subhead">Your reading life, lately.</p></div><button class="text-link" data-page="journal">Reading journal →</button></div><div class="activity-list">${activityRows||`<p class="activity-empty">Finish or rate a book and it’ll show up here.</p>`}</div></section><div class="panel wrapped-panel"><div class="eyebrow">Your reading story</div><h2>${personality().name}</h2><p>${personality().desc}</p><div class="wrapped-pill">📚 ${state.finished.length} books</div><div class="wrapped-pill">✨ ${topGenre()}</div><br><button class="btn small" data-page="wrapped">Open your Wrapped →</button></div></div>
       </div>`;
     }
     function discover(){
@@ -417,16 +593,25 @@
     function wrapped(){
       const pages=state.finished.reduce((n,id)=>n+(getBook(id)?.pages||0),0), rating=state.finished.length?state.finished.reduce((n,id)=>n+Number(state.ratings[id]||getBook(id)?.rating||0),0)/state.finished.length:0;
       const genreCounts={};state.finished.forEach(id=>{const g=getBook(id)?.genre;if(g)genreCounts[g]=(genreCounts[g]||0)+1});
-      const genreRows=Object.entries(genreCounts).sort((a,b)=>b[1]-a[1]);
       const ranked=[...state.finished].sort((a,b)=>Number(state.ratings[b]||getBook(b)?.rating||0)-Number(state.ratings[a]||getBook(a)?.rating||0)).map(getBook).filter(Boolean);
       const longest=[...state.finished].map(getBook).filter(Boolean).sort((a,b)=>b.pages-a.pages)[0], shortest=[...state.finished].map(getBook).filter(Boolean).sort((a,b)=>a.pages-b.pages)[0];
-      const topAuthors=[...new Set(ranked.map(b=>b.author))].slice(0,3);
-      return `<div class="page"><section class="wrapped-hero"><div class="eyebrow">Your 2026 reading wrapped</div><h1>Well, that was a plot twist.</h1><p>You turned ${pages.toLocaleString()} pages, met ${state.finished.length} new worlds, and made every chapter count. Here's the story of your year.</p><button class="btn" id="shareWrapped">↗ Share my Wrapped</button></section>
-        <div class="wrapped-stats"><div class="wrapped-stat"><span>📚</span><strong>${state.finished.length}</strong><small>books finished</small></div><div class="wrapped-stat"><span>📖</span><strong>${pages.toLocaleString()}</strong><small>pages turned</small></div><div class="wrapped-stat"><span>⏱️</span><strong>${Math.max(1,Math.round(pages/35))} hrs</strong><small>of reading time</small></div><div class="wrapped-stat"><span>⭐</span><strong>${rating?rating.toFixed(1):"—"}</strong><small>your average rating</small></div></div>
-        <div class="wrapped-details"><section class="panel"><div class="eyebrow">Your reading personality</div><div class="personality"><div class="personality-icon">${personality().icon}</div><div><strong>${personality().name}</strong><small>${personality().desc}</small></div></div><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px"><div><div class="eyebrow">Favorite genre</div><h3>${topGenre()} 💜</h3></div><div><div class="eyebrow">Most active month</div><h3>October 🍂</h3></div><div><div class="eyebrow">Longest read</div><h3>${longest?esc(longest.title):"Your next big read"} <small style="font:500 10px 'DM Sans';color:var(--muted)">${longest?longest.pages+" pages":""}</small></h3></div><div><div class="eyebrow">Quickest read</div><h3>${shortest?esc(shortest.title):"A short & sweet one"} <small style="font:500 10px 'DM Sans';color:var(--muted)">${shortest?shortest.pages+" pages":""}</small></h3></div></div></section>
-        <section class="panel"><div class="eyebrow">Your genre universe</div><h2>A little bit of everything</h2><p class="subhead">Here's where your stories took you.</p>${genreRows.length?genreRows.map(([g,n])=>`<div class="genre-row"><span>${esc(g)}</span><div class="track"><span style="width:${Math.round(n/state.finished.length*100)}%"></span></div><b>${Math.round(n/state.finished.length*100)}%</b></div>`).join(""):`<p class="subhead" style="margin-top:18px">Finish a book to see your genre mix here.</p>`}</section>
-        <section class="panel"><div class="eyebrow">The books that made your year</div><h2>Your top reads</h2>${ranked.slice(0,5).map((b,i)=>`<div class="top-book-row"><div class="mini-cover" style="--cover:${b.cover}">${b.symbol}</div><div><strong>${esc(b.title)}</strong><small>${esc(b.author)} · ★ ${Number(state.ratings[b.id]||b.rating).toFixed(1)}</small></div><span class="rank">0${i+1}</span></div>`).join("")||`<p class="subhead" style="margin-top:15px">Your first finished book is waiting to make this list.</p>`}</section>
-        <section class="panel"><div class="eyebrow">Authors you hung out with</div><h2>Familiar names, new worlds</h2><div class="achievement-list">${topAuthors.length?topAuthors.map((a,i)=>`<div class="achievement"><div class="achievement-icon">${["✍️","🖋️","📜"][i]}</div><div><strong>${esc(a)}</strong><small>Your reading list wouldn't be the same without them.</small></div></div>`).join(""):`<p class="subhead">Your favorite authors will show up here as you read.</p>`}</div><div style="margin-top:15px;font-size:11px;color:var(--muted)">⏳ Longest streak: <b>5 days</b> &nbsp;·&nbsp; 📆 Active month: <b>October</b></div></section></div></div>`;
+      const authorCounts={};state.finished.forEach(id=>{const a=getBook(id)?.author;if(a)authorCounts[a]=(authorCounts[a]||0)+1});
+      const topAuthors=Object.entries(authorCounts).sort((a,b)=>b[1]-a[1]).slice(0,3);
+      const monthCounts={};Object.values(state.journal).forEach(entry=>{if(entry.finished){const date=new Date(`${entry.finished}T12:00:00`);if(!Number.isNaN(date.getTime()))monthCounts[date.toLocaleString(undefined,{month:"long"})]=(monthCounts[date.toLocaleString(undefined,{month:"long"})]||0)+1}});
+      const activeMonth=Object.entries(monthCounts).sort((a,b)=>b[1]-a[1])[0]?.[0]||"Not tracked yet";
+      const moods={};Object.values(state.journal).forEach(entry=>{if(entry.mood)moods[entry.mood]=(moods[entry.mood]||0)+1});
+      const favoriteMood=Object.entries(moods).sort((a,b)=>b[1]-a[1])[0]?.[0]||state.quiz.moods?.[0]||"Not tracked yet";
+      const readDays=[...new Set(Object.values(state.journal).flatMap(entry=>[entry.started,entry.finished]).filter(Boolean))].map(day=>new Date(`${day}T12:00:00`).getTime()).filter(Number.isFinite).sort((a,b)=>a-b);
+      let readingStreak=0,streakRun=0,lastDay=null;
+      readDays.forEach(day=>{streakRun=lastDay&&day-lastDay===86400000?streakRun+1:1;readingStreak=Math.max(readingStreak,streakRun);lastDay=day});
+      const genreRows=Object.entries(genreCounts).sort((a,b)=>b[1]-a[1]);
+      const topBook=ranked[0];
+      const storyCards=`<article class="story-card"><div class="eyebrow">Your 2026 reading story</div><h2>Well, that was a plot twist.</h2><p>You turned pages, met new worlds, and made space for stories. Here’s the year you wrote, one chapter at a time.</p><div class="story-stat-label">${state.finished.length} books finished · ${pages.toLocaleString()} pages explored</div></article>
+        <article class="story-card"><div class="eyebrow">The big numbers</div><div class="story-number">${state.finished.length}</div><div class="story-stat-label">books finished</div><p>That’s about ${Math.max(1,Math.round(pages/35))} hours in other worlds, and ${pages.toLocaleString()} pages turned.</p><div class="story-stat-label">Average rating · ${rating?rating.toFixed(1)+" ★":"Not rated yet"}</div></article>
+        <article class="story-card"><div class="eyebrow">Your reading personality</div><h2>${personality().icon} ${personality().name}</h2><p>${personality().desc}</p><div class="story-stat-label">Favorite mood · ${esc(favoriteMood)} &nbsp;·&nbsp; Favorite genre · ${esc(topGenre())}</div></article>
+        <article class="story-card"><div class="eyebrow">The stories that stayed</div><h2>Your top reads</h2><div class="story-book-list">${ranked.slice(0,5).map((b,i)=>`<div class="story-book-line"><b>0${i+1}</b> ${esc(b.title)} <small>★ ${Number(state.ratings[b.id]||b.rating).toFixed(1)}</small></div>`).join("")||"<p>Your first finished book is waiting to make this list.</p>"}</div><p>Authors in heavy rotation: ${topAuthors.map(([author])=>esc(author)).join(", ")||"your next favorite is waiting"}.</p></article>
+        <article class="story-card"><div class="eyebrow">A few more chapter notes</div><h2>${longest?esc(longest.title):"Your next big read"} was your longest read.</h2><p>${longest?`${longest.pages} pages · Shortest: ${esc(shortest.title)} (${shortest.pages} pages).`:"Finish books to reveal your longest and shortest reads."}</p><div class="story-stat-label">Most active month · ${esc(activeMonth)} &nbsp;·&nbsp; Longest tracked streak · ${readingStreak?`${readingStreak} day${readingStreak===1?"":"s"}`:"Add journal dates to track"} </div><button class="btn small" style="margin-top:20px;align-self:flex-start" id="shareWrapped">↗ Share my Wrapped</button></article>`;
+      return `<div class="page"><div class="eyebrow">The year between the covers</div><h1>Your reading, unwrapped.</h1><p class="subhead">Swipe through your chapters, favorite worlds, and little reading milestones.</p><div class="story-controls"><button data-story="previous" aria-label="Previous story">← Previous</button><span class="subhead">Swipe or scroll to turn the page</span><button data-story="next" aria-label="Next story">Next →</button></div><div class="story-rail" id="storyRail">${storyCards}</div><div class="wrapped-details" style="margin-top:20px"><section class="panel"><div class="eyebrow">Your genre universe</div><h2>A little bit of everything</h2><p class="subhead">Here's where your stories took you.</p>${genreRows.length?genreRows.map(([g,n])=>`<div class="genre-row"><span>${esc(g)}</span><div class="track"><span style="width:${Math.round(n/state.finished.length*100)}%"></span></div><b>${Math.round(n/state.finished.length*100)}%</b></div>`).join(""):`<p class="subhead" style="margin-top:18px">Finish a book to see your genre mix here.</p>`}</section><section class="panel"><div class="eyebrow">Most loved author</div><h2>Names on your nightstand</h2><div class="achievement-list">${topAuthors.length?topAuthors.map(([author,count],i)=>`<div class="achievement"><div class="achievement-icon">${["✍","✧","⌕"][i]}</div><div><strong>${esc(author)}</strong><small>${count} finished ${count===1?"book":"books"}</small></div></div>`).join(""):`<p class="subhead">Your favorite authors will show up here as you read.</p>`}</div></section></div></div>`;
     }
     function quizContent(){
       const chipGroup=(key,options)=>`<div class="choices">${options.map(x=>`<button class="choice ${(state.quiz[key]||[]).includes(x)?"selected":""}" data-choice="${key}" data-value="${esc(x)}">${esc(x)}</button>`).join("")}</div>`;
@@ -437,36 +622,70 @@
         <section class="quiz-group"><h3>📏 Your kind of story</h3><p>Quick gut instincts are perfect.</p><div class="quiz-selects"><label><span class="eyebrow">Book length</span><select class="select quiz-pref" data-pref="length"><option>No preference</option><option ${state.quiz.length==="Short"?"selected":""}>Short</option><option ${state.quiz.length==="Long"?"selected":""}>Long</option></select></label><label><span class="eyebrow">Story pace</span><select class="select quiz-pref" data-pref="pace"><option>No preference</option><option ${state.quiz.pace==="Fast"?"selected":""}>Fast</option><option ${state.quiz.pace==="Slow"?"selected":""}>Slow</option></select></label><label><span class="eyebrow">Books or series?</span><select class="select quiz-pref" data-pref="kind"><option>No preference</option><option ${state.quiz.kind==="Standalone"?"selected":""}>Standalone</option><option ${state.quiz.kind==="Series"?"selected":""}>Series</option></select></label><label><span class="eyebrow">Story complexity</span><select class="select quiz-pref" data-pref="complexity"><option>No preference</option><option ${state.quiz.complexity==="Light"?"selected":""}>Light</option><option ${state.quiz.complexity==="Complex"?"selected":""}>Complex</option></select></label></div></section>
       </div><div class="quiz-actions"><button class="btn secondary" data-page="home">Maybe later</button><button class="btn" id="saveQuiz">Show me my books ✨</button></div></div>`;
     }
+    function orderedShelf(key,ids){
+      const saved=state.shelfOrder[key]||[];
+      return [...saved.filter(id=>ids.includes(id)),...ids.filter(id=>!saved.includes(id))];
+    }
+    function shelfSection(label,key,description){
+      const ids=orderedShelf(key,state[key]||[]);
+      const spines=ids.map((id,index)=>{const b=getBook(id);if(!b)return "";const height=178+(index%4)*12;return `<div class="book-spine" role="button" tabindex="0" draggable="true" data-book-detail="${id}" data-shelf-book="${id}" data-shelf="${key}" style="--spine:${b.cover};--spine-ink:${b.ink};--spine-height:${height}px" aria-label="Open ${esc(b.title)} details"><span class="spine-symbol">${b.symbol}</span><span class="spine-title">${esc(b.title)}</span><span class="spine-author">${esc(b.author)}</span>${shelfEditKey===key?`<span class="spine-move"><button data-shelf-move="left" data-book="${id}" data-shelf="${key}" aria-label="Move ${esc(b.title)} left">‹</button><button data-shelf-move="right" data-book="${id}" data-shelf="${key}" aria-label="Move ${esc(b.title)} right">›</button></span>`:""}</div>`}).join("");
+      return `<section class="bookshelf-section"><div class="shelf-heading"><div><h2>${label}</h2><small>${description} · ${ids.length} ${ids.length===1?"book":"books"}</small></div><button class="btn small ${shelfEditKey===key?"secondary":"ghost"}" data-edit-shelf="${key}">${shelfEditKey===key?"Done arranging":"Arrange"}</button></div><div class="shelf-board ${shelfEditKey===key?"shelf-editing":""}" data-shelf-board="${key}">${spines||`<div class="shelf-empty">This shelf is waiting for its first story. <button class="text-link" data-page="discover">Find a book →</button></div>`}</div></section>`;
+    }
     function library(){
-      const map={"Currently Reading":"reading","Want to Read":"saved","Finished":"finished","Favorites":"favorites"},ids=state[map[libraryTab]]||[];
-      return `<div class="page"><div class="eyebrow">Your personal bookshelf</div><h1>All your stories, in one place.</h1><p class="subhead">Every book you’ve started, saved, loved, or finished.</p><div class="library-tabs">${Object.keys(map).map(t=>`<button class="tab ${libraryTab===t?"active":""}" data-library-tab="${t}">${t} <span style="opacity:.65">(${state[map[t]].length})</span></button>`).join("")}</div><div class="book-grid">${ids.length?ids.map(id=>getBook(id)).filter(Boolean).map(b=>bookCard(b,{library:true,tag:libraryTab==="Finished"?"Finished":""})).join(""):`<div class="empty"><span>${libraryTab==="Currently Reading"?"📖":"🌱"}</span><strong>${libraryTab==="Currently Reading"?"Your next chapter is waiting":"A bookshelf with room to grow"}</strong>${libraryTab==="Want to Read"?"Save books you love and they'll show up right here.":"Discover a new favorite and start filling this shelf."}<br><button class="btn small" style="margin-top:14px" data-page="discover">Explore books</button></div>`}</div></div>`;
+      return `<div class="page library-page"><header class="library-intro"><div class="eyebrow">The reading room · Alex's collection</div><h1>Your personal library</h1><p class="subhead">Your stories, lined up spine-first. Pull a book forward to see its details.</p></header><p class="subhead" style="font-size:11px">Tip: hover or tap a spine to open it. Use Arrange, then drag or tap the arrows to reorder.</p><div id="libraryShelves">${shelfSection("Currently Reading","reading","Your open chapters")}${shelfSection("Want to Read","saved","Waiting on your nightstand")}${shelfSection("Finished","finished","Stories already lived")}${shelfSection("Favorites","favorites","The ones you return to")}${shelfSection("Did Not Finish","dnf","Maybe another time")}</div></div>`;
+    }
+    function integrationCard(key,name,icon,description){
+      const connected=state.integrations[key];
+      return `<article class="integration-card"><div class="integration-icon">${icon}</div><div class="integration-copy"><strong>${name}</strong><small>${connected?"Demo connection enabled":"Not connected"}</small></div><button class="btn small ${connected?"secondary":"ghost"}" data-connect="${key}">${connected?"Connected · demo":"Connect"}</button></article>`;
     }
     function profile(){
       const booksPct=Math.min(100,Math.round(state.finished.length/state.goals.books*100)),pagesRead=state.finished.reduce((n,id)=>n+(getBook(id)?.pages||0),0),pagesPct=Math.min(100,Math.round(pagesRead/state.goals.pages*100));
-      return `<div class="page"><div class="eyebrow">Your bookish corner</div><h1>A little more about you.</h1><p class="subhead">Your preferences, your goals, your reading life.</p><section class="profile-hero" style="margin-top:22px"><div class="avatar">🌻</div><div><h2>Alex Morgan</h2><p class="subhead">Member since March 2024 · ${personality().name}</p></div><button class="btn small secondary" style="margin-left:auto" id="editQuiz">Edit preferences</button></section>
+      return `<div class="page"><div class="eyebrow">Your bookish corner</div><h1>A little more about you.</h1><p class="subhead">Your preferences, your goals, your reading life.</p><button class="text-link" style="padding-left:0;margin-top:8px" data-page="journal">Open your reading journal →</button><section class="profile-hero" style="margin-top:18px"><div class="avatar">🌻</div><div><h2>Alex Morgan</h2><p class="subhead">Member since March 2024 · ${personality().name}</p></div><button class="btn small secondary" style="margin-left:auto" id="editQuiz">Edit preferences</button></section>
+        <section class="goal-card integrations"><div class="eyebrow">Your reading, on every shelf</div><h2>Connect your reading accounts</h2><p class="subhead">Keep your audio and e-book reading close to your library.</p><div class="integration-grid">${integrationCard("audible","Audible","🎧","Audiobooks")}${integrationCard("kindle","Kindle","📱","E-books")}</div><p class="integration-note">Demo only: connection status is saved on this device. Secure Amazon sign-in and library syncing are not enabled, so never enter your account password here.</p></section>
         <div class="goals-grid"><section class="goal-card"><div class="eyebrow">Your yearly reading goal</div><h2>One page at a time</h2><div class="goal-big">${state.finished.length} <span>of ${state.goals.books} books</span></div><div class="track"><span style="width:${booksPct}%"></span></div><div class="goal-foot"><span>${booksPct}% complete</span><span>${Math.max(0,state.goals.books-state.finished.length)} books to go</span></div><div class="goal-edit"><label class="subhead" for="goalBooks">Books goal</label><input id="goalBooks" class="field" type="number" min="1" max="365" value="${state.goals.books}"><button class="btn small" data-save-goal="books">Update</button></div></section>
         <section class="goal-card"><div class="eyebrow">Pages with a purpose</div><h2>Set a page-turning goal</h2><div class="goal-big">${pagesRead.toLocaleString()} <span>of ${state.goals.pages.toLocaleString()} pages</span></div><div class="track"><span style="width:${pagesPct}%"></span></div><div class="goal-foot"><span>${pagesPct}% complete</span><span>${Math.max(0,state.goals.pages-pagesRead).toLocaleString()} pages to go</span></div><div class="goal-edit"><label class="subhead" for="goalPages">Pages goal</label><input id="goalPages" class="field" type="number" min="100" max="100000" step="100" value="${state.goals.pages}"><button class="btn small" data-save-goal="pages">Update</button></div></section></div>
         <div class="goals-grid"><section class="goal-card"><div class="eyebrow">Little wins</div><h2>Achievements unlocked</h2><div class="achievement-list"><div class="achievement"><div class="achievement-icon">🌱</div><div><strong>First chapter</strong><small>Finished your first book · ${state.finished.length?"Unlocked!":"Keep going"}</small></div></div><div class="achievement"><div class="achievement-icon">🔥</div><div><strong>On a roll</strong><small>Read 5 books this year · ${state.finished.length>=5?"Unlocked!":`${state.finished.length}/5 books`}</small></div></div><div class="achievement"><div class="achievement-icon">🌈</div><div><strong>Genre explorer</strong><small>Try 3 different genres · ${new Set(state.finished.map(id=>getBook(id)?.genre)).size>=3?"Unlocked!":`${new Set(state.finished.map(id=>getBook(id)?.genre)).size}/3 genres`}</small></div></div></div></section>
         <section class="goal-card"><div class="eyebrow">Your reading vibe</div><div class="personality" style="margin:15px 0">${personality().icon?`<div class="personality-icon">${personality().icon}</div>`:""}<div><strong>${personality().name}</strong><small>${personality().desc}</small></div></div><button class="btn small secondary" id="editQuiz">Fine-tune my recommendations →</button></section></div></div>`;
     }
+    function journalPage(){
+      const entries=Object.entries(state.journal).map(([id,entry])=>({book:getBook(id),entry,id})).filter(x=>x.book).sort((a,b)=>(b.entry.finished||"").localeCompare(a.entry.finished||""));
+      return `<div class="page"><div class="eyebrow">Between the covers</div><h1>Your reading journal</h1><p class="subhead">Favorite lines, little thoughts, and the books that stayed with you.</p><div class="section-heading"><div><h2>Recent pages</h2><p class="subhead">${entries.length} saved reflections</p></div><button class="text-link" data-page="library">Back to bookshelf →</button></div><div class="journal-page">${entries.length?entries.map(({book:b,entry,id})=>`<article class="journal-entry"><div class="eyebrow">${esc(entry.finished||"Recently")} · ${esc(entry.mood||b.genre)}</div><h2>${esc(b.title)}</h2><div class="journal-meta">${esc(b.author)} · ${"★".repeat(Number(entry.rating||state.ratings[id]||b.rating))}</div>${entry.quote?`<blockquote class="journal-quote">“${esc(entry.quote)}”</blockquote>`:""}<p>${esc(entry.thoughts||entry.notes||b.desc)}</p><div class="journal-meta">${entry.character?`Favorite character: ${esc(entry.character)} · `:""}${entry.started?`Started ${esc(entry.started)}`:""}</div><button class="text-link" data-journal="${id}">Edit entry →</button></article>`).join(""):`<div class="journal-entry"><h2>Your first page is waiting</h2><p>Open a book from your bookshelf and add a rating, quote, and reflection to start your journal.</p><button class="btn small" data-page="library">Visit your bookshelf</button></div>`}</div></div>`;
+    }
+    function openBookDetail(id){
+      const b=getBook(id);if(!b)return;
+      const entry=state.journal[id],progress=bookProgress(id),rating=state.ratings[id]||entry?.rating||b.rating;
+      $("#modalRoot").innerHTML=`<div class="modal-backdrop" id="backdrop"><section class="modal detail-modal"><div class="detail-cover">${cover(b,state.dnf.includes(id)?"DNF":state.finished.includes(id)?"Finished":"")}</div><div class="detail-copy"><div class="eyebrow">${esc(b.genre)} · ${b.pages} pages</div><h2>${esc(b.title)}</h2><p class="subhead">${esc(b.author)} · ★ ${Number(rating).toFixed(1)}</p><p style="font-size:12px;line-height:1.6;margin-top:12px">${esc(b.desc)}</p><div class="eyebrow" style="margin-top:17px">Reading progress · ${progress}%</div><div class="track"><span style="width:${progress}%"></span></div><div class="detail-note">${entry?.notes?esc(entry.notes):"Your personal notes and review will live here."}</div>${entry?.thoughts?`<p class="detail-review"><b>Your review:</b> ${esc(entry.thoughts)}</p>`:""}<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:16px"><button class="btn small" data-journal="${id}">${entry?"Edit journal entry":"Write journal entry"}</button>${!state.finished.includes(id)&&!state.dnf.includes(id)?`<button class="btn small ghost" data-complete="${id}">Mark finished</button>`:""}<button class="modal-close" id="closeModal" aria-label="Close">×</button></div></div></section></div>`;
+    }
+    function openJournalForm(id){
+      const b=getBook(id);if(!b)return;
+      const entry=state.journal[id]||{},today=new Date().toISOString().slice(0,10);
+      $("#modalRoot").innerHTML=`<div class="modal-backdrop" id="backdrop"><section class="modal" style="width:min(640px,100%);max-height:90vh;overflow:auto"><div class="modal-head"><div><div class="eyebrow">A page from your journal</div><h2 style="font:400 27px 'DM Serif Display',Georgia,serif">${esc(b.title)}</h2><p class="subhead">${esc(b.author)}</p></div><button class="modal-close" id="closeModal" aria-label="Close">×</button></div><form id="journalForm" data-journal-book="${id}"><div class="journal-form" style="margin-top:16px"><label>Star rating<select class="select" name="rating">${[5,4,3,2,1].map(n=>`<option value="${n}" ${Math.round(Number(entry.rating||state.ratings[id]||b.rating))===n?"selected":""}>${"★".repeat(n)} (${n})</option>`).join("")}</select></label><label>Favorite character<input class="field" name="character" value="${esc(entry.character||"")}" placeholder="Who stuck with you?"></label><label class="full">Favorite quote<input class="field" name="quote" value="${esc(entry.quote||"")}" placeholder="A line worth keeping"></label><label>Reading mood<select class="select" name="mood">${["Cozy","Adventurous","Emotional","Funny","Dark","Romantic","Thought-Provoking","Lighthearted","Suspenseful"].map(m=>`<option ${entry.mood===m?"selected":""}>${m}</option>`).join("")}</select></label><label>Date started<input class="field" name="started" type="date" value="${esc(entry.started||"")}" max="${today}"></label><label>Date finished<input class="field" name="finished" type="date" value="${esc(entry.finished||(state.finished.includes(id)?today:""))}" max="${today}"></label><label class="full">Thoughts & review<textarea class="field" name="thoughts" placeholder="What did you think?">${esc(entry.thoughts||"")}</textarea></label><label class="full">Personal notes<textarea class="field" name="notes" placeholder="Anything you want to remember…">${esc(entry.notes||"")}</textarea></label></div><div class="quiz-actions"><button type="button" class="btn ghost" id="closeModal">Cancel</button><button type="submit" class="btn">Save journal page</button></div></form></section></div>`;
+    }
     function render(){
       renderNav();const view=$("#view");
-      view.innerHTML=page==="home"?home():page==="discover"?discover():page==="wrapped"?wrapped():page==="library"?library():page==="quiz"?quizContent():profile();
+      view.innerHTML=page==="home"?home():page==="discover"?discover():page==="wrapped"?wrapped():page==="library"?library():page==="quiz"?quizContent():page==="journal"?journalPage():profile();
     }
     function go(id){page=id;window.scrollTo({top:0,behavior:"smooth"});render()}
     function saveBook(id){
       if(state.saved.includes(id)){state.saved=state.saved.filter(x=>x!==id);toast("Removed from your reading list");}
-      else {state.saved.push(id);toast("Saved to your reading list 💜");}
+      else {state.saved.push(id);state.dnf=state.dnf.filter(x=>x!==id);state.reading=state.reading.filter(x=>x!==id);recordActivity("Added to Want to Read",id);toast("Saved to your reading list 💜");}
       persist();render();
     }
     function toggleFavorite(id){
       state.favorites=state.favorites.includes(id)?state.favorites.filter(x=>x!==id):[...state.favorites,id];
+      if(state.favorites.includes(id))recordActivity("Added to favorites",id);
       persist();render();toast(state.favorites.includes(id)?"Added to your favorites ♥":"Removed from favorites");
     }
     function completeBook(id){
       if(!state.finished.includes(id))state.finished.push(id);
-      state.reading=state.reading.filter(x=>x!==id);state.saved=state.saved.filter(x=>x!==id);
+      state.reading=state.reading.filter(x=>x!==id);state.saved=state.saved.filter(x=>x!==id);state.dnf=state.dnf.filter(x=>x!==id);
+      state.progress[id]=100;recordActivity("Finished",id);$("#modalRoot").innerHTML="";
       persist();render();toast("Another story for the books! 🎉");
+    }
+    function markDnf(id){
+      state.dnf=[...new Set([...state.dnf,id])];state.reading=state.reading.filter(x=>x!==id);state.saved=state.saved.filter(x=>x!==id);
+      $("#modalRoot").innerHTML="";
+      persist();render();toast("Moved to your Did Not Finish shelf");
     }
     function openRating(id){
       modalBook=id;const b=getBook(id),current=Number(state.ratings[id]||b.rating);
@@ -474,11 +693,25 @@
       $("#modalRoot").dataset.rating=current;
     }
     document.addEventListener("click",e=>{
-      const target=e.target.closest("button,[data-page],.profile-chip");
+      const target=e.target.closest("button,[data-page],.profile-chip,[data-book-detail]");
       if(!target)return;
       if(target.dataset.page){go(target.dataset.page);return}
+      if(target.dataset.bookDetail){openBookDetail(target.dataset.bookDetail);return}
+      if(target.dataset.editShelf){shelfEditKey=shelfEditKey===target.dataset.editShelf?null:target.dataset.editShelf;render();return}
+      if(target.dataset.shelfMove){
+        const key=target.dataset.shelf,id=target.dataset.book,ids=orderedShelf(key,state[key]||[]),from=ids.indexOf(id),to=from+(target.dataset.shelfMove==="left"?-1:1);
+        if(from>=0&&to>=0&&to<ids.length){[ids[from],ids[to]]=[ids[to],ids[from]];state.shelfOrder[key]=ids;persist();render()}
+        return;
+      }
+      if(target.dataset.journal){openJournalForm(target.dataset.journal);return}
+      if(target.dataset.story){
+        const rail=$("#storyRail"),step=rail?.querySelector(".story-card")?.getBoundingClientRect().width||0;
+        rail?.scrollBy({left:(target.dataset.story==="next"?1:-1)*(step+15),behavior:"smooth"});return;
+      }
       if(target.dataset.save){saveBook(target.dataset.save);return}
       if(target.dataset.complete){completeBook(target.dataset.complete);return}
+      if(target.dataset.dnf){markDnf(target.dataset.dnf);return}
+      if(target.dataset.restoreDnf){state.dnf=state.dnf.filter(x=>x!==target.dataset.restoreDnf);if(!state.saved.includes(target.dataset.restoreDnf))state.saved.push(target.dataset.restoreDnf);persist();render();toast("Moved back to your Want to Read shelf");return}
       if(target.dataset.rate){openRating(target.dataset.rate);return}
       if(target.dataset.favorite){toggleFavorite(target.dataset.favorite);return}
       if(target.dataset.libraryTab){libraryTab=target.dataset.libraryTab;render();return}
@@ -487,19 +720,56 @@
       if(target.dataset.star){$("#modalRoot").dataset.rating=target.dataset.star;$$(".stars button").forEach((b,i)=>b.classList.toggle("on",i<Number(target.dataset.star)));return}
       if(target.id==="saveQuiz"){persist();go("discover");toast("Your bookish profile is all set ✨");return}
       if(target.id==="editQuiz"){go("quiz");return}
+      if(target.id==="themeToggle"){document.body.dataset.theme=document.body.dataset.theme==="dark"?"light":"dark";localStorage.setItem(themeKey,document.body.dataset.theme);renderNav();return}
+      if(target.dataset.connect){const service=target.dataset.connect;state.integrations[service]=!state.integrations[service];persist();render();toast(state.integrations[service]?"Demo connection saved. Secure sign-in and syncing are not active.":"Demo connection removed.");return}
       if(target.id==="surpriseBtn"){discoverTab="Surprise Me";render();toast("A little surprise, just for you ✨");return}
-      if(target.id==="shareWrapped"){if(navigator.share)navigator.share({title:"My Bookie Reading Wrapped",text:`I read ${state.finished.length} books this year. My reading personality is ${personality().name}!`}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(`My reading personality is ${personality().name}! I read ${state.finished.length} books with Bookie 📚`).then(()=>toast("Your Wrapped is ready to paste!"));else toast("Your reading personality: "+personality().name);return}
+      if(target.id==="shareWrapped"){if(navigator.share)navigator.share({title:"My Bookmarked Reading Wrapped",text:`I read ${state.finished.length} books this year. My reading personality is ${personality().name}!`}).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(`My reading personality is ${personality().name}! I read ${state.finished.length} books with Bookmarked 📚`).then(()=>toast("Your Wrapped is ready to paste!"));else toast("Your reading personality: "+personality().name);return}
       if(target.id==="closeModal"||target.id==="backdrop"){if(target.id==="backdrop"&&e.target!==target)return;$("#modalRoot").innerHTML="";return}
-      if(target.id==="saveRating"){state.ratings[modalBook]=Number($("#modalRoot").dataset.rating||5);persist();$("#modalRoot").innerHTML="";render();toast("Rating saved — thank you! ⭐");return}
+      if(target.id==="saveRating"){state.ratings[modalBook]=Number($("#modalRoot").dataset.rating||5);recordActivity("Rated",modalBook);persist();$("#modalRoot").innerHTML="";render();toast("Rating saved — thank you! ⭐");return}
       if(target.dataset.saveGoal){const key=target.dataset.saveGoal,input=key==="books"?$("#goalBooks"):$("#goalPages"),value=Number(input.value);if(!Number.isFinite(value)||value<1){toast("Please enter a goal greater than zero");return}state.goals[key]=Math.floor(value);persist();render();toast("Goal updated — you’ve got this!");return}
       if(target.id==="notifications")toast("You're all caught up. Happy reading! 💜");
+    });
+    document.addEventListener("submit",e=>{
+      if(e.target.id!=="journalForm")return;
+      e.preventDefault();
+      const form=e.target,id=form.dataset.journalBook,data=Object.fromEntries(new FormData(form).entries());
+      state.journal[id]={...data,rating:Number(data.rating)};
+      state.ratings[id]=Number(data.rating);
+      if(data.finished&&!state.finished.includes(id)){state.finished.push(id);state.progress[id]=100;state.reading=state.reading.filter(x=>x!==id);state.saved=state.saved.filter(x=>x!==id);state.dnf=state.dnf.filter(x=>x!==id);recordActivity("Finished",id)}
+      recordActivity("Journaled",id);persist();$("#modalRoot").innerHTML="";render();toast("Your journal page is saved ✨");
     });
     document.addEventListener("change",e=>{
       if(e.target.matches(".quiz-pref")){state.quiz[e.target.dataset.pref]=e.target.value;persist();}
       if(["genreFilter","moodFilter","tropeFilter","authorFilter","lengthFilter","ratingFilter","popularityFilter","sortFilter"].includes(e.target.id)){const ids={genreFilter:"genre",moodFilter:"mood",tropeFilter:"trope",authorFilter:"author",lengthFilter:"length",ratingFilter:"rating",popularityFilter:"popularity",sortFilter:"sort"};const key=ids[e.target.id],value=e.target.value;if(key==="genre")genreFilter=value;if(key==="mood")moodFilter=value;if(key==="trope")tropeFilter=value;if(key==="author")authorFilter=value;if(key==="length")lengthFilter=value;if(key==="rating")ratingFilter=value;if(key==="popularity")popularityFilter=value;if(key==="sort")sortFilter=value;render();}
     });
     document.addEventListener("input",e=>{
+      if(e.target.matches("[data-progress]")){
+        const id=e.target.dataset.progress,value=Number(e.target.value);
+        state.progress[id]=value;
+        const label=$(`[data-progress-label="${id}"]`),bar=e.target.closest(".current-reading-card")?.querySelector(".track span");
+        if(label)label.textContent=`${value}%`;if(bar)bar.style.width=`${value}%`;
+        persist();return;
+      }
       if(e.target.id==="searchField"){searchQuery=e.target.value;const pos=e.target.selectionStart;render();const field=$("#searchField");field.focus();field.setSelectionRange(pos,pos);const list=discoverBooks();$("#discoverResults").innerHTML=list.length?list.map(b=>bookCard(b,{why:true})).join(""):`<div class="empty"><span>🔎</span><strong>No books found just yet</strong>Try a different search or filter.</div>`;$(".results-line").textContent=`${list.length} lovely ${list.length===1?"read":"reads"} to explore`;}
+    });
+    document.addEventListener("dragstart",e=>{
+      const spine=e.target.closest(".book-spine");if(!spine||!shelfEditKey)return;
+      draggedSpine={id:spine.dataset.shelfBook,key:spine.dataset.shelf};e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",draggedSpine.id);
+    });
+    document.addEventListener("dragover",e=>{if(e.target.closest("[data-shelf-board]")&&draggedSpine)e.preventDefault()});
+    document.addEventListener("drop",e=>{
+      const target=e.target.closest("[data-shelf-book]");if(!target||!draggedSpine)return;
+      e.preventDefault();
+      const key=target.dataset.shelfBook===draggedSpine.id?null:target.dataset.shelf;
+      if(key&&key===draggedSpine.key){
+        const ids=orderedShelf(key,state[key]||[]),from=ids.indexOf(draggedSpine.id),to=ids.indexOf(target.dataset.shelfBook);
+        if(from>=0&&to>=0){ids.splice(to,0,ids.splice(from,1)[0]);state.shelfOrder[key]=ids;persist();render()}
+      }
+      draggedSpine=null;
+    });
+    document.addEventListener("dragend",()=>{draggedSpine=null});
+    document.addEventListener("keydown",e=>{
+      if((e.key==="Enter"||e.key===" ")&&e.target.matches(".book-spine")){e.preventDefault();openBookDetail(e.target.dataset.bookDetail)}
     });
     render();
   </script>
