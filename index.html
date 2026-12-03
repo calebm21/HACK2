@@ -703,7 +703,7 @@
       if(discoverTab==="By Genre") list.sort((a,b)=>genreScore(b)-genreScore(a));
       if(discoverTab==="By Trope") list.sort((a,b)=>tropeScore(b)-tropeScore(a));
       if(discoverTab==="For You"||discoverTab==="By Interest") list.sort((a,b)=>score(b)-score(a));
-      if(searchQuery) list=list.filter(b=>(b.title+" "+b.author+" "+b.genre).toLowerCase().includes(searchQuery.toLowerCase()));
+      if(searchQuery) list=list.filter(b=>[b.title,b.author,b.genre,...b.trope,...b.mood].join(" ").toLowerCase().includes(searchQuery.toLowerCase()));
       if(genreFilter!=="All genres") list=list.filter(b=>b.genre===genreFilter);
       if(moodFilter!=="All moods") list=list.filter(b=>b.mood.includes(moodFilter));
       if(tropeFilter!=="All tropes") list=list.filter(b=>b.trope.includes(tropeFilter));
@@ -919,13 +919,13 @@
         const id=target.dataset.detailSave;
         if(state.saved.includes(id)){state.saved=state.saved.filter(x=>x!==id);toast("Removed from Want to Read")}
         else{state.saved.push(id);state.dnf=state.dnf.filter(x=>x!==id);state.reading=state.reading.filter(x=>x!==id);recordActivity("Added to Want to Read",id);toast("Added to Want to Read")}
-        persist();openBookDetail(id);renderNav();return;
+        persist();render();openBookDetail(id);return;
       }
       if(target.dataset.detailFavorite){
         const id=target.dataset.detailFavorite;
         if(state.favorites.includes(id))state.favorites=state.favorites.filter(x=>x!==id);
         else{state.favorites.push(id);recordActivity("Added to favorites",id)}
-        persist();openBookDetail(id);toast(state.favorites.includes(id)?"Added to favorites":"Removed from favorites");return;
+        persist();render();openBookDetail(id);toast(state.favorites.includes(id)?"Added to favorites":"Removed from favorites");return;
       }
       if(target.dataset.story){
         const rail=$("#storyRail"),step=rail?.querySelector(".story-card")?.getBoundingClientRect().width||0;
